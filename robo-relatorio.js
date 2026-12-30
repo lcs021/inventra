@@ -138,7 +138,7 @@
   const pares=t=>{const w=(sem(t).match(/[a-z]+|[\ue010-\ue02f]/g)||[]);const L=['^ '+(w[0]||'')];for(let i=1;i<w.length;i++)L.push(w[i-1]+' '+w[i]);return[...new Set(L)]};
   function memoria(rows){
     const docs=[],minus=new Set(),df=new Map();let robo=0;
-    (rows||[]).forEach((o,ord)=>{const d=o.dados||{},x={};let sujo=false;CAMPOS.forEach(k=>{x[k]=String(d[k]||'').trim();if(DE_ROBO.test(x[k]))sujo=true});if(sujo){robo++;return}
+    (rows||[]).forEach((o,ord)=>{const d=o.dados||{},x={};let sujo=false;CAMPOS.forEach(k=>{x[k]=String(d[k]||'').replace(/\*#[0-9a-f]{6}:/g,'*').trim();if(DE_ROBO.test(x[k]))sujo=true});if(sujo){robo++;return}
       const tudo=[x.oc,x.cons,x.conc].join('\n');if(!tudo.trim())return;const letras=tudo.replace(/[^A-Za-zÀ-ÿ]/g,'');
       docs.push({id:o.id,ord,ref:String(d.ref||''),tipo:TIPOS.includes(d.tipo)?d.tipo:'Avaria',sku:limpa(o.sku),produto:limpa(o.produto),caso:limpa(d.caso),...x,dest:destDe(x.conc),
         caps:letras.replace(/[^A-ZÀ-Ý]/g,'').length>letras.length*.6});

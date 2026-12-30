@@ -154,8 +154,14 @@ html.emb #toast{bottom:84px!important}
 
 html.emb .avcores{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;justify-items:center}
 html.emb .avcor{width:44px;height:44px}
-html.emb .avcor.tira{grid-column:span 2;width:100%;height:44px;font-size:15px;margin:0}
-html.emb .avcores [data-nc]{width:44px}
+html.emb .avbarra{display:grid;gap:9px}
+html.emb .avcores .rec:nth-child(n+11){display:none}
+html.emb .avbot{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+html.emb .avtb{height:44px;font-size:15px}
+html.emb .avpal:not([hidden]){grid-template-columns:minmax(0,1fr);padding:14px 12px}
+html.emb .avpl{grid-template-columns:1fr;gap:6px;font-size:14px}
+html.emb .avpl .avcor{width:42px;height:42px}
+html.emb #fav .avcria input[type=range]{height:18px}
 
 /* avaria em etapas */
 html.emb #fav>.btn{justify-content:center;text-align:center;width:100%}
