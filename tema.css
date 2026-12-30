@@ -34,10 +34,10 @@ h1,h2,h3,html.emb h1,html.emb h2,html.emb h3{font-stretch:100%;letter-spacing:0}
 #tapp .s-head b{font-size:14px;font-weight:600;letter-spacing:0;color:#fff}
 .logo,.au-mark{background:#1F4F82!important;border-radius:4px!important;box-shadow:none!important}
 #tapp .logo{width:28px;height:28px}#tapp .logo svg{width:23px;height:23px}
-#tapp .recolhe{margin-left:auto}
 #tapp .s-body{padding:12px 0}
 #tapp .side .s-lbl{color:#949CA6;font-size:12px;font-weight:400;padding:0 16px 6px}
 #tapp .s-grp+.s-grp{border-color:var(--menu-l);margin-top:12px;padding-top:14px}
+#tapp .side .recolhe{flex:none;height:42px;border-top:1px solid var(--menu-l);color:#AEB5BD;font-size:13.5px}
 #tapp .s-foot{border-color:var(--menu-l);padding:8px}
 #tapp #navPill{display:none}
 #tapp .side .nav{height:38px;margin:0;padding:0 16px;gap:11px;border-radius:0;font-size:14px;font-weight:400;color:var(--menu-t);transition:none}
@@ -46,7 +46,9 @@ h1,h2,h3,html.emb h1,html.emb h2,html.emb h3{font-stretch:100%;letter-spacing:0}
 #tapp .side .nav[aria-current="page"]{background:var(--menu-l);color:#fff;font-weight:500}
 #tapp .side .nav[aria-current="page"] svg.i{color:#fff}
 #tapp .side .nav[aria-current="page"]::before{content:"";display:block;position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:0;background:#7FA8D1}
-#tapp .side .nav::after{display:none}
+#tapp .side .nav:not([data-tip])::after,#tapp .side .nav:not(:hover):not(:focus-visible)::after{display:none}
+#tapp .side .nav svg.i,#tapp .side .nav:hover svg.i{animation:none!important;transform:none!important}
+#tapp .side .nav[data-tip]:is(:hover,:focus-visible)::after{inset:50% auto auto calc(100% + 8px);width:auto;height:auto;transform:translateY(-50%);background:#11151A;color:#fff;font-size:13px;font-weight:400;padding:6px 10px;border-radius:4px}
 #tapp .side .nav .ct,#tapp .side .nav .ct.hot{background:none;color:#D9DDE2;min-width:0;font-size:13px;font-weight:500}
 #tapp .side .who b{color:#fff;font-weight:500}#tapp .side .who small{color:#949CA6}
 #tapp .side .ava{background:#3C444D;color:#fff;width:30px;height:30px;border-radius:4px}
@@ -198,8 +200,7 @@ html.emb .passos li.ok{background:var(--ac2)!important}
 @media screen and (min-width:1181px){
 :root:root{--sidew:232px}
 :root:root[data-menu="fechado"]{--sidew:56px}
-[data-menu="fechado"] #tapp .s-head{flex-direction:column;justify-content:center;height:88px;padding:0;gap:6px}
-[data-menu="fechado"] #tapp .recolhe{margin:0}
+[data-menu="fechado"] #tapp .s-head{justify-content:center;padding:0}
 [data-menu="fechado"] #tapp :is(.s-head .nm,.s-lbl,.nav .lbl,.who .tx){display:none}
 [data-menu="fechado"] #tapp .side .nav{justify-content:center;padding:0}
 [data-menu="fechado"] #tapp .side .nav .ct{position:absolute;top:1px;right:8px;font-size:11px}

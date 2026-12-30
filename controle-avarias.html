@@ -1008,7 +1008,7 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
 <body>
 <div id="prog"></div>
 
-<link rel="stylesheet" href="celular.css?v=141"><link rel="stylesheet" href="tema.css?v=144">
+<link rel="stylesheet" href="celular.css?v=141"><link rel="stylesheet" href="tema.css?v=145">
 <!-- ======================= LOGIN ======================= -->
 <div id="tlogin" hidden>
   <aside class="au-l" aria-hidden="false">
@@ -1098,7 +1098,7 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
 <!-- ======================= SISTEMA ======================= -->
 <div id="tapp" hidden>
   <aside class="side">
-    <div class="s-head"><span class="logo" data-logo></span><div class="nm"><b>Controle de Relatórios</b></div><button class="sbtn recolhe" id="recolhe" type="button"></button></div>
+    <div class="s-head"><span class="logo" data-logo></span><div class="nm"><b>Controle de Relatórios</b></div></div>
     <div class="s-body">
       <div class="s-grp"><div class="s-lbl">Operação</div><div class="navw"><span class="nav-pill" id="navPill" hidden></span><div id="navs"></div></div></div>
       <div class="s-grp"><div class="s-lbl">Preferências</div>
@@ -1106,6 +1106,7 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
     </div>
     <div class="s-foot"><div class="who"><span class="ava" id="euAv"></span><div class="tx"><b id="euNome"></b><small id="euCargo"></small></div>
       <button class="sbtn" onclick="sair()" aria-label="Sair" data-tip="Sair" data-tip-pos="up" id="btnSair"></button></div></div>
+    <button class="nav recolhe" id="recolhe" type="button"><span id="recIc" style="display:contents"></span><span class="lbl">Recolher menu</span></button>
   </aside>
   <div class="main">
     <header class="hdr">
@@ -1255,7 +1256,7 @@ $('fu').insertAdjacentHTML('afterbegin',I.user);$('fs').insertAdjacentHTML('afte
 $('olho').innerHTML=I.eye;$('btnSair').innerHTML=I.sair;$('atIc').outerHTML=I.refresh;
 /* menu lateral aberto ou recolhido (só no computador; fica lembrado neste aparelho) */
 const menuFechado=()=>document.documentElement.dataset.menu==='fechado',trilho=()=>innerWidth<=1180||menuFechado();
-function pintaMenu(){const f=menuFechado(),b=$('recolhe');b.innerHTML=ic(f?'<path d="m9 6 6 6-6 6"/>':'<path d="m15 6-6 6 6 6"/>');b.setAttribute('aria-expanded',String(!f));b.setAttribute('aria-label',f?'Abrir o menu':'Recolher o menu');b.title=f?'Abrir o menu':'Recolher o menu'}
+function pintaMenu(){const f=menuFechado(),b=$('recolhe');$('recIc').innerHTML=ic('<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M9 4v16"/>'+(f?'<path d="m13.5 9 3 3-3 3"/>':'<path d="m16.5 9-3 3 3 3"/>'));b.setAttribute('aria-expanded',String(!f));if(f){b.setAttribute('aria-label','Abrir menu');b.dataset.tip='Abrir menu';b.dataset.tipPos='right'}else{b.removeAttribute('aria-label');delete b.dataset.tip}}
 if(ls.get('menu')==='fechado')document.documentElement.dataset.menu='fechado';
 $('recolhe').onclick=()=>{const f=!menuFechado();if(f)document.documentElement.dataset.menu='fechado';else delete document.documentElement.dataset.menu;ls.set('menu',f?'fechado':null);pintaMenu();render()};pintaMenu();
 function pintaTema(){invTema();const dark=(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';
