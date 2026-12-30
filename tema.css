@@ -37,7 +37,7 @@ h1,h2,h3,html.emb h1,html.emb h2,html.emb h3{font-stretch:100%;letter-spacing:0}
 #tapp .s-body{padding:12px 0}
 #tapp .side .s-lbl{color:#949CA6;font-size:12px;font-weight:400;padding:0 16px 6px}
 #tapp .s-grp+.s-grp{border-color:var(--menu-l);margin-top:12px;padding-top:14px}
-#tapp .side .recolhe{flex:none;height:42px;border-top:1px solid var(--menu-l);color:#AEB5BD;font-size:13.5px}
+#tapp .side .recolhe{flex:none;height:42px;border-bottom:1px solid var(--menu-l);color:#AEB5BD;font-size:13.5px}
 #tapp .s-foot{border-color:var(--menu-l);padding:8px}
 #tapp #navPill{display:none}
 #tapp .side .nav{height:38px;margin:0;padding:0 16px;gap:11px;border-radius:0;font-size:14px;font-weight:400;color:var(--menu-t);transition:none}
