@@ -36,7 +36,7 @@
   const CANAIS=new Set(['merca','livre','shope','mlv']);
   const NAO_NOME=new Set('mercado livre shopee mlv relatorio avaria inventario estoque recebimento expedicao separacao conferencia garantia gerente gerencia conferente comprador fornecedor fabricante loja matriz filial galpao deposito setor cliente colaborador colaboradora funcionario funcionaria transportadora correios nota fiscal pedido janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro segunda terca quarta quinta sexta sabado domingo'.split(' '));
   const frases=s=>String(s||'').replace(/\r/g,'').split(/(?<=[.!?])\s+(?=[*"“]?[A-ZÀ-Ý0-9*])|\n+/).map(x=>x.trim()).filter(Boolean);
-  const semCor=s=>s.replace(/\*(?:(?:amarelo|verde|azul|rosa|laranja|vermelho):)?([^*\n]+)\*/g,'$1');
+  const semCor=s=>s.replace(/\*(?:(?:amarelo|verde|azul|rosa|laranja|vermelho|roxo|cinza):)?([^*\n]+)\*/g,'$1');
   const destDe=t=>{t=sem(t);if(/\bnao (?:\w+ ){0,2}?(?:retorn|volt|reintegr)\w* (?:\w+ ){0,3}?(?:estoque|saldo|venda)/.test(t)&&!/consert|reparo|garantia/.test(t))return'semvenda';if(/consert|repar(o|ad)|retific/.test(t))return'conserto';
     if(/garantia/.test(t)&&!/(sem|nao (tem|ha|possui|cobre)|fora d[ae]) (a )?garantia/.test(t))return'garantia';
     if(/(retorn|volt|devolv|reintegr)\w* (o material |a peca )?(ao|para o|no) (estoque|saldo)/.test(t)&&!/nao (pode|deve)/.test(t))return'estoque';
@@ -146,7 +146,7 @@
     const cont=new Map(),nomeOk=(n,d)=>{const w=sem(n).split(/\s+/).filter(x=>!/^d[aeo]s?$/.test(x));
       return w.length&&w.length<5&&w.every(x=>/^[a-z]{3,}$/.test(x)&&!minus.has(x)&&!NAO_NOME.has(x))&&!w.some(x=>sem(d.produto).split(/[^a-z]+/).includes(x))};
     docs.forEach(d=>{const L=new Set(),t=[d.oc,d.cons,d.conc].join('\n');
-      for(const m of t.matchAll(/\*(?:(?:amarelo|verde|azul|rosa|laranja|vermelho):)?([^*\n]+)\*/g))if(/^[A-ZÀ-Ý]/.test(m[1].trim())&&nomeOk(m[1].trim(),d))L.add(m[1].trim());
+      for(const m of t.matchAll(/\*(?:(?:amarelo|verde|azul|rosa|laranja|vermelho|roxo|cinza):)?([^*\n]+)\*/g))if(/^[A-ZÀ-Ý]/.test(m[1].trim())&&nomeOk(m[1].trim(),d))L.add(m[1].trim());
       const c=semCor(t);for(const m of c.matchAll(/(?:colaboradora?|conferente|funcion[aá]ri[oa])\s+([A-ZÀ-Ý][a-zà-ÿ]+(?:\s+[A-ZÀ-Ý][a-zà-ÿ]+)*)/g))if(nomeOk(m[1],d))L.add(m[1]);
       if(!d.caps)frases(c).forEach(f=>{for(const m of f.matchAll(NOME))if(m.index>0&&nomeOk(m[0],d))L.add(m[0])});
       d.nomes=[...L];d.nomes.forEach(n=>cont.set(n,(cont.get(n)||0)+1));

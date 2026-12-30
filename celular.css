@@ -152,9 +152,10 @@ html.emb .setnums{justify-content:space-between;padding:0 4px!important}
 
 html.emb #toast{bottom:84px!important}
 
-html.emb .avcores{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-html.emb .avcor{width:auto;height:44px;font-size:16px}
-html.emb .avcor.tira{grid-column:1/-1;font-size:15px}
+html.emb .avcores{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;justify-items:center}
+html.emb .avcor{width:44px;height:44px}
+html.emb .avcor.tira{grid-column:span 2;width:100%;height:44px;font-size:15px;margin:0}
+html.emb .avcores [data-nc]{width:44px}
 
 /* avaria em etapas */
 html.emb #fav>.btn{justify-content:center;text-align:center;width:100%}
