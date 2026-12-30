@@ -1008,6 +1008,7 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
 <body>
 <div id="prog"></div>
 
+<link rel="stylesheet" href="celular.css?v=138">
 <!-- ======================= LOGIN ======================= -->
 <div id="tlogin" hidden>
   <aside class="au-l" aria-hidden="false">
@@ -1126,6 +1127,7 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
   <nav class="mnav" id="mnav"></nav>
 </div>
 
+<dialog class="gav" id="gaveta" aria-labelledby="gavT"></dialog>
 <div id="folha"></div>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
@@ -1211,7 +1213,7 @@ const erroMsg=e=>{const m=(e&&(e.message||e.error_description))||String(e||'');
   try{console.warn('Erro do servidor:',e&&e.code,m)}catch(_){}
   return'Não foi possível concluir a operação. Tente de novo; se continuar, avise o administrador.'};
 
-let sb=null,eu=null,podeEditar=false,regs=[],canal=null,pag=ls.get('pag')||'controle';
+let sb=null,eu=null,podeEditar=false,podeRegistrar=false,regs=[],canal=null,pag=ls.get('pag')||'controle';
 let ui={filtro:'',busca:'',tipo:'',periodo:'',de:'',ate:''},selec=new Set(),novos=new Set(),falhas=0,bloq=0,jobs=0,tabAnim=false;
 
 /* ===== feedback: processamento, toasts, confirmação ===== */
@@ -1344,8 +1346,9 @@ async function entrouComo(uid){
   // mesma regra do INVENTRA: admin, Chefe de Inventário ou cargo com "Editar registros"
   const cargo=['Chefe de Inventário','Visitante','Auxiliar de Inventário'].includes(p.cargo)?p.cargo:'Auxiliar de Inventário';
   let perms=null;try{const cg=await sb.from('cargos').select('perms').eq('nome',cargo).maybeSingle();if(cg.data)perms=cg.data.perms||[]}catch(e){}
-  if(perms==null)perms=cargo==='Auxiliar de Inventário'?['garantia']:[];
+  if(perms==null)perms=cargo==='Auxiliar de Inventário'?['garantia','registrar']:[];
   podeEditar=!!(p.admin||cargo==='Chefe de Inventário'||perms.includes('garantia'));
+  podeRegistrar=!!(p.admin||cargo==='Chefe de Inventário'||perms.includes('registrar'));
   $('euNome').textContent=p.nome||'';$('euAv').textContent=iniciais(p.nome);$('euCargo').textContent=p.admin?'Administrador':cargo;
   const ok=await carregar();if(!ok)return;tela('tapp');ouvir();render();
 }
@@ -1414,6 +1417,20 @@ addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==($('inv
   if(m.inv==='estado'&&(m.tab==='lista'||m.tab==='nova')){invTab=m.tab;document.querySelectorAll('#subnav [data-it]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.it===invTab)))}});
 addEventListener('resize',()=>invAltura());
 
+/* ======================= CELULAR: menu de baixo e gavetas ======================= */
+const ICO_MAIS=ic('<path d="M12 5v14M5 12h14"/>'),ICO_MENU=ic('<path d="M4 7h16M4 12h16M4 17h16"/>');
+const MOD_REG=[['i-Avaria','Avaria','Normal, Mercado Livre ou Shopee'],['i-Garantia','Garantia','Peça quebrada ou com defeito'],['i-Minucioso','Minucioso','Falta de produtos por setor'],['i-Baiano','Conserto Baiano','Peça sem garantia para consertar']];
+function mnavHTML(chegou,pend){const b=(k,t)=>{const p=PAGS.find(x=>x[0]===k);return`<button data-pag="${k}" class="${chegou&&pag===k?'chegou':''}" ${pag===k?'aria-current="page"':''}>${p[2]}<span>${t}</span>${k==='controle'&&pend?`<span class="ct" aria-label="${pend} pendentes">${pend}</span>`:''}</button>`};
+  const mais=!['painel','controle','entregas'].includes(pag);
+  $('mnav').innerHTML=b('painel','Painel')+b('controle','Controle')+(podeRegistrar?`<button class="reg" id="mReg" aria-haspopup="dialog">${ICO_MAIS}<span>Registrar</span></button>`:b('planilha','Planilha'))+b('entregas','Entregas')+`<button id="mMais" aria-haspopup="dialog" ${mais?'aria-current="page"':''}>${ICO_MENU}<span>Mais</span></button>`;
+  const r=$('mReg');if(r)r.onclick=()=>gaveta('Registrar',MOD_REG.map(m=>`<button class="g" data-reg="${m[0]}">${PAGS.find(p=>p[0]===m[0])[2]}<span>${m[1]}<small>${m[2]}</small></span></button>`).join(''));
+  $('mMais').onclick=()=>{const esc2=document.documentElement.dataset.theme==='dark';gaveta('Mais',`<div class="quem">${esc(eu.nome||'')}</div>`+pags().filter(p=>!['painel','controle','entregas'].includes(p[0])).map(p=>`<button class="g" data-gir="${p[0]}" ${pag===p[0]?'aria-current="page"':''}>${p[2]}<span>${p[1]}</span></button>`).join('')+`<button class="g" data-gtema>${esc2?I.sun:I.moon}<span>${esc2?'Tema claro':'Tema escuro'}</span></button><button class="g sair" data-gsair>${I.sair}<span>Sair</span></button>`)}}
+function gaveta(titulo,html){const g=$('gaveta');g.innerHTML=`<header><h2 id="gavT">${titulo}</h2><button class="fx" aria-label="Fechar">${I.x}</button></header>${html}`;
+  g.onclick=e=>{const b=e.target.closest('button');if(e.target!==g&&!b)return;g.close();if(!b)return;const d=b.dataset;
+    if(d.reg)registrar(d.reg);else if(d.gir)ir(d.gir);else if('gtema' in d)$('tema').click();else if('gsair' in d)sair()};g.showModal()}
+function registrar(k){pag=k;invTab='nova';ls.set('pag',k);selec.clear();render();scrollTo(0,0)}
+matchMedia('(max-width:760px)').addEventListener('change',e=>{if(!e.matches&&$('gaveta').open)$('gaveta').close()});
+
 /* ======================= NAVEGAÇÃO ======================= */
 function ir(p){if(p!==pag)invTab='lista';pag=p;ls.set('pag',p);selec.clear();render();scrollTo(0,0)}
 function render(){
@@ -1430,7 +1447,7 @@ function render(){
     if(!at)pl.hidden=true;else{const novo=pl.hidden;pl.hidden=false;if(novo)pl.style.transition='none';
       pl.style.top=at.offsetTop+'px';pl.style.height=at.offsetHeight+'px';if(novo){pl.offsetHeight;pl.style.transition=''}
       if(chegou){pl.classList.remove('anda');pl.offsetHeight;pl.classList.add('anda')}}}
-  $('mnav').innerHTML=pags().map(([k,t,i])=>`<button data-pag="${k}" class="${chegou&&pag===k?'chegou':''}" ${pag===k?'aria-current="page"':''}>${i}<span>${t.replace('Consertos ','')}</span></button>`).join('');
+  mnavHTML(chegou,pend);
   document.querySelectorAll('[data-pag]').forEach(b=>b.onclick=()=>ir(b.dataset.pag));
   const P=PAGS.find(p=>p[0]===pag)||PAGS[1];
   $('crumbPg').textContent=pag==='controle'?'Controle de Relatórios':P[1];if(pag!=='controle'){$('sumline').hidden=true}$('titulo').textContent=P[3];$('subtitulo').textContent=P[4];pintaTema();
