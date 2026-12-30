@@ -11,10 +11,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="avaria-icones/favicon-32.png">
 <link rel="apple-touch-icon" href="avaria-icones/apple-touch-icon-180.png">
 <link rel="manifest" href="controle-avarias.webmanifest">
-<meta name="theme-color" content="#0B4FD0">
+<meta name="theme-color" content="#22272D">
 <meta name="apple-mobile-web-app-title" content="Controle de Relatórios">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* =========================================================
    DESIGN SYSTEM · Controle de Relatórios
@@ -31,7 +31,7 @@
   --vio:#7D63B8;--vio-50:#F3F0FA;--vio-ink:#5E4796;
   --neu-50:#F1F5F9;--neu-ink:#475569;
   --side:#1F242A;--side-2:#262B32;--side-3:#292E36;--side-line:#282C32;--side-fg:#D2D5D9;--side-mu:#79818C;
-  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --r:6px;--r-lg:8px;--h:36px;--h-sm:30px;--sidew:212px;
   --sh-1:0 1px 2px rgba(15,23,42,.05);
   --sh-pop:0 12px 32px -8px rgba(15,23,42,.18),0 2px 6px rgba(15,23,42,.06);
@@ -952,7 +952,7 @@ td.c-cod{font-variant-numeric:tabular-nums;color:var(--fg2);font-size:13px}
    Inter para o corpo. A ref. vira uma etiqueta com furo e
    borda de situação: âmbar pendente, azul entregue.
    ========================================================= */
-:root{--disp:"Archivo",var(--font)}
+:root{--disp:var(--font)}
 /* títulos e números em Archivo */
 h1,.card>header h3,.au-form h1,.au-copy h2,.kpi .v b,.aud-c b,.s-head b,.au-brand b,.au-mobbrand b,.sheet-head h2{font-family:var(--disp)}
 h1{font-stretch:112%;font-weight:640;letter-spacing:-.012em}
@@ -1008,7 +1008,7 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
 <body>
 <div id="prog"></div>
 
-<link rel="stylesheet" href="celular.css?v=141"><link rel="stylesheet" href="tema.css?v=143">
+<link rel="stylesheet" href="celular.css?v=141"><link rel="stylesheet" href="tema.css?v=144">
 <!-- ======================= LOGIN ======================= -->
 <div id="tlogin" hidden>
   <aside class="au-l" aria-hidden="false">
@@ -1058,7 +1058,7 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
       <form class="au-form" id="flogin" novalidate>
         <div class="au-mobbrand"><span class="au-mark" data-logo></span><div><b>Controle de Relatórios</b></div></div>
         <span class="au-tag" id="tagL">Acesso à plataforma</span>
-        <h1>Bem-vindo ao<br>Controle de Relatórios</h1>
+        <h1>Entrar</h1>
         <p class="au-sub">Acesse sua conta para continuar gerenciando suas operações.</p>
         <div class="au-msg err" id="lerr" hidden></div><span id="lok" hidden></span>
         <label class="au-f"><span>Usuário</span>
@@ -1067,7 +1067,7 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
           <span class="au-in" id="fs"><input type="password" id="lsenha" autocomplete="current-password" placeholder="Sua senha">
           <button type="button" class="eye" id="olho" aria-label="Mostrar senha"></button></span></label>
         <div class="au-row"><label class="au-chk"><input type="checkbox" id="lembrar"> Lembrar meu usuário</label></div>
-        <button class="au-btn" type="submit" id="lbtn"><span>Entrar na plataforma</span><span id="lbIc"></span></button>
+        <button class="au-btn" type="submit" id="lbtn"><span>Entrar</span><span id="lbIc"></span></button>
         <div class="au-alt">Não tem conta? <button type="button" class="au-lnk" id="irCad">Criar cadastro</button></div>
         <div class="au-help"><span id="hpIc"></span>Esqueceu a senha? Fale com o administrador do INVENTRA.</div>
       </form>
@@ -1264,7 +1264,7 @@ function pintaTema(){invTema();const dark=(document.documentElement.dataset.them
 
 /* ======================= LOGIN (mesma regra) ======================= */
 async function iniciar(){
-  document.documentElement.dataset.theme=ls.get('tema')||'dark';pintaTema();
+  document.documentElement.dataset.theme=ls.get('tema')||'light';pintaTema();
   if(!window.supabase){falha('Não consegui carregar o componente do banco (cdn.jsdelivr.net). Verifique a internet ou se a rede da empresa bloqueia esse site.');return}
   sb=window.supabase.createClient(CFG.url,CFG.key);
   sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')mostraLogin()});
@@ -1404,14 +1404,16 @@ function invTema(){const t=document.documentElement.dataset.theme||(matchMedia('
 function invAltura(){const h=$('invHost');if(!h||h.hidden)return;const top=h.getBoundingClientRect().top+scrollY,mn=innerWidth<=760?($('mnav').offsetHeight||0):0;h.style.height=Math.max(460,innerHeight-top-mn)+'px'}
 function invEnvia(){const P=PAGS.find(p=>p[0]===pag);if(!P||!P[5])return;const m=P[5];
   invTema();invPost(m[0]==='@'?{inv:'go',tab:m.slice(1)}:{inv:'go',tab:invTab,cat:m})}
+const NOVO={'i-Avaria':'Registrar avaria','i-Minucioso':'Registrar minucioso','i-Baiano':'Registrar conserto'};
+const btNovo=(k,at)=>`<button class="sn sn-acao" role="tab" data-it="nova" aria-selected="${at==='nova'}">${ICO_MAIS}${NOVO[k]}</button>`;
 function abasAvaria(at){const sn=$('subnav'),pend=regs.filter(o=>sit(o)===0).length;sn.hidden=false;
-  sn.innerHTML=[['lista','Registros'],['nova','Registrar'],['entregas','Entregas']].map(([k,t])=>`<button class="sn" role="tab" data-it="${k}" aria-selected="${at===k}">${t}${k==='entregas'&&pend?` (${pend})`:''}</button>`).join('');
+  sn.innerHTML=[['lista','Registros'],['entregas','Entregas']].map(([k,t])=>`<button class="sn" role="tab" data-it="${k}" aria-selected="${at===k}">${t}${k==='entregas'&&pend?`<span class="q">${pend} pendentes</span>`:''}</button>`).join('')+btNovo('i-Avaria',at);
   sn.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{const k=b.dataset.it;if(k!=='entregas')invTab=k;pag=k==='entregas'?'controle':'i-Avaria';ls.set('pag',pag);selec.clear();render();scrollTo(0,0)})}
 function pgInv(){
   const P=PAGS.find(p=>p[0]===pag),mod=P[5]&&P[5][0]!=='@';
   $('sumline').hidden=true;
   const sn=$('subnav');
-  if(mod){sn.hidden=false;if(pag==='i-Avaria')abasAvaria(invTab);else{sn.innerHTML=[['lista','Registros'],['nova','Registrar']].map(([k,t])=>`<button class="sn" role="tab" data-it="${k}" aria-selected="${invTab===k}">${t}</button>`).join('');
+  if(mod){sn.hidden=false;if(pag==='i-Avaria')abasAvaria(invTab);else{sn.innerHTML=`<button class="sn" role="tab" data-it="lista" aria-selected="${invTab==='lista'}">Registros</button>`+btNovo(pag,invTab);
     sn.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{invTab=b.dataset.it;sn.querySelectorAll('[data-it]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));invEnvia();invAltura()})}}
   else{sn.hidden=true;sn.innerHTML=''}
   const fr=$('invFr');
