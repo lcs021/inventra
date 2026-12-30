@@ -11,10 +11,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="avaria-icones/favicon-32.png">
 <link rel="apple-touch-icon" href="avaria-icones/apple-touch-icon-180.png">
 <link rel="manifest" href="controle-avarias.webmanifest">
-<meta name="theme-color" content="#1E5799">
+<meta name="theme-color" content="#5D34D0">
 <meta name="apple-mobile-web-app-title" content="Controle de Relatórios">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;450;500;600;650&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400..800&display=swap">
 <style>
 /* =========================================================
    DESIGN SYSTEM · Controle de Relatórios
@@ -1008,7 +1008,7 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
 <body>
 <div id="prog"></div>
 
-<link rel="stylesheet" href="celular.css?v=140">
+<link rel="stylesheet" href="celular.css?v=141"><link rel="stylesheet" href="tema.css?v=141">
 <!-- ======================= LOGIN ======================= -->
 <div id="tlogin" hidden>
   <aside class="au-l" aria-hidden="false">
@@ -1440,7 +1440,7 @@ function render(){
   if(pag==='i-equipe'&&!(eu&&eu.admin))pag='i-Avaria';
   if(!PAGS.some(p=>p[0]===pag))pag='i-Avaria';
   {const ehInv=pag.startsWith('i-');$('pagina').hidden=ehInv;$('invHost').hidden=!ehInv;document.querySelector('.credito').hidden=ehInv}
-  const chegou=window._navPag!==undefined&&window._navPag!==pag;window._navPag=pag;
+  document.documentElement.dataset.mod={'i-Minucioso':'minucioso','i-Baiano':'baiano','i-equipe':'equipe'}[pag]||'avaria';const chegou=window._navPag!==undefined&&window._navPag!==pag;window._navPag=pag;
   $('navs').innerHTML=pags().map(([k,t,i])=>(GRUPO[k]?`<div class="s-lbl s-sub">${GRUPO[k]}</div>`:'')+`<button class="nav${chegou&&pagMenu()===k?' chegou':''}" data-pag="${k}" ${rail?`data-tip="${t}" data-tip-pos="right"`:''} ${pagMenu()===k?'aria-current="page"':''}>${i}<span class="lbl">${t}</span>${ct[k]||''}</button>`).join('');
   {const pl=$('navPill'),at=$('navs').querySelector('[aria-current="page"]');
     if(!at)pl.hidden=true;else{const novo=pl.hidden;pl.hidden=false;if(novo)pl.style.transition='none';
