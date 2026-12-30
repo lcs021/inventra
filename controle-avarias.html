@@ -1008,7 +1008,7 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
 <body>
 <div id="prog"></div>
 
-<link rel="stylesheet" href="celular.css?v=138">
+<link rel="stylesheet" href="celular.css?v=140">
 <!-- ======================= LOGIN ======================= -->
 <div id="tlogin" hidden>
   <aside class="au-l" aria-hidden="false">
@@ -1188,21 +1188,18 @@ const I={
   err:ic('<path d="M12 7v6M12 17h.01"/>'),
   info:ic('<path d="M12 11v5.5M12 7.5h.01"/>'),
 };
+/* Só os três relatórios. 'controle' não aparece no menu: é a aba Entregas da Avaria.
+   Equipe fica porque é nela que o administrador libera novos acessos. */
 const PAGS=[
-  ['painel','Painel',I.painel,'Visão geral','Resumo da operação de avarias.'],
-  ['controle','Controle',I.controle,'Controle de Relatórios','Gerenciamento e acompanhamento de ocorrências.'],
-  ['entregas','Entregas',I.truck,'Entregas','Histórico do que foi entregue, dia a dia.'],
-  ['planilha','Planilha',I.excel,'Planilha de Avarias','Todas as avarias em planilha, atualizada automaticamente.'],
-  ['i-Garantia','Garantia',I.gar,'Garantia','Peças quebradas ou com defeito para acionar a garantia do fornecedor.','Garantia'],
-  ['i-Minucioso','Minucioso',I.min,'Minucioso','Controle de falta de produtos por setor e acompanhamento dos relatórios operacionais.','Minucioso'],
-  ['i-Baiano','Consertos Baiano',I.bai,'Consertos Baiano','Peças sem garantia enviadas para conserto.','Consertos Baiano'],
   ['i-Avaria','Avaria',I.alertT,'Avaria','Relatórios de avaria no formato oficial.','Avaria'],
-  ['i-resumo','Resumo',I.res,'Resumo','Totais e custos por módulo e período.','@resumo'],
+  ['controle','Avaria',I.controle,'Avaria','Controle de entrega dos relatórios de avaria.'],
+  ['i-Minucioso','Minucioso',I.min,'Minucioso','Controle de falta de produtos por setor.','Minucioso'],
+  ['i-Baiano','Consertos Baiano',I.bai,'Consertos Baiano','Peças sem garantia enviadas para conserto.','Consertos Baiano'],
   ['i-equipe','Equipe',I.eqp,'Equipe','Gerencie usuários, cargos e permissões de acesso.','@equipe'],
-  ['auditoria','Auditoria',I.lock,'Auditoria de segurança','Acessos, permissões e alterações registradas pelo banco. Visível só para administradores.'],
 ];
-const pags=()=>PAGS.filter(p=>p[0]==='auditoria'||p[0]==='i-equipe'?(eu&&eu.admin):true);
-const GRUPO={'i-Garantia':'Módulos','i-resumo':'Gestão'};
+const pags=()=>PAGS.filter(p=>p[0]==='i-equipe'?(eu&&eu.admin):p[0]!=='controle');
+const pagMenu=()=>pag==='controle'?'i-Avaria':pag;
+const GRUPO={'i-equipe':'Administração'};
 const erroMsg=e=>{const m=(e&&(e.message||e.error_description))||String(e||'');
   if(/Invalid login/i.test(m))return'Usuário ou senha incorretos.';
   if(/Failed to fetch|NetworkError|Load failed/i.test(m))return'Sem conexão com o banco. Verifique a internet.';
@@ -1213,7 +1210,7 @@ const erroMsg=e=>{const m=(e&&(e.message||e.error_description))||String(e||'');
   try{console.warn('Erro do servidor:',e&&e.code,m)}catch(_){}
   return'Não foi possível concluir a operação. Tente de novo; se continuar, avise o administrador.'};
 
-let sb=null,eu=null,podeEditar=false,podeRegistrar=false,regs=[],canal=null,pag=ls.get('pag')||'controle';
+let sb=null,eu=null,podeEditar=false,podeRegistrar=false,regs=[],canal=null,pag=ls.get('pag')||'i-Avaria';
 let ui={filtro:'',busca:'',tipo:'',periodo:'',de:'',ate:''},selec=new Set(),novos=new Set(),falhas=0,bloq=0,jobs=0,tabAnim=false;
 
 /* ===== feedback: processamento, toasts, confirmação ===== */
@@ -1402,12 +1399,15 @@ function invTema(){const t=document.documentElement.dataset.theme||(matchMedia('
 function invAltura(){const h=$('invHost');if(!h||h.hidden)return;const top=h.getBoundingClientRect().top+scrollY,mn=innerWidth<=760?($('mnav').offsetHeight||0):0;h.style.height=Math.max(460,innerHeight-top-mn)+'px'}
 function invEnvia(){const P=PAGS.find(p=>p[0]===pag);if(!P||!P[5])return;const m=P[5];
   invTema();invPost(m[0]==='@'?{inv:'go',tab:m.slice(1)}:{inv:'go',tab:invTab,cat:m})}
+function abasAvaria(at){const sn=$('subnav'),pend=regs.filter(o=>sit(o)===0).length;sn.hidden=false;
+  sn.innerHTML=[['lista','Registros'],['nova','Registrar'],['entregas','Entregas']].map(([k,t])=>`<button class="sn" role="tab" data-it="${k}" aria-selected="${at===k}">${t}${k==='entregas'&&pend?` (${pend})`:''}</button>`).join('');
+  sn.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{const k=b.dataset.it;if(k!=='entregas')invTab=k;pag=k==='entregas'?'controle':'i-Avaria';ls.set('pag',pag);selec.clear();render();scrollTo(0,0)})}
 function pgInv(){
   const P=PAGS.find(p=>p[0]===pag),mod=P[5]&&P[5][0]!=='@';
   $('sumline').hidden=true;
   const sn=$('subnav');
-  if(mod){sn.hidden=false;sn.innerHTML=[['lista','Registros'],['nova','Registrar']].map(([k,t])=>`<button class="sn" role="tab" data-it="${k}" aria-selected="${invTab===k}">${t}</button>`).join('');
-    sn.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{invTab=b.dataset.it;sn.querySelectorAll('[data-it]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));invEnvia();invAltura()})}
+  if(mod){sn.hidden=false;if(pag==='i-Avaria')abasAvaria(invTab);else{sn.innerHTML=[['lista','Registros'],['nova','Registrar']].map(([k,t])=>`<button class="sn" role="tab" data-it="${k}" aria-selected="${invTab===k}">${t}</button>`).join('');
+    sn.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{invTab=b.dataset.it;sn.querySelectorAll('[data-it]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));invEnvia();invAltura()})}}
   else{sn.hidden=true;sn.innerHTML=''}
   const fr=$('invFr');
   if(!fr.getAttribute('src')){fr.onload=()=>{invEnvia()};fr.src='modulos-inventra.html?embed=1'}else invEnvia();
@@ -1419,12 +1419,11 @@ addEventListener('resize',()=>invAltura());
 
 /* ======================= CELULAR: menu de baixo e gavetas ======================= */
 const ICO_MAIS=ic('<path d="M12 5v14M5 12h14"/>'),ICO_MENU=ic('<path d="M4 7h16M4 12h16M4 17h16"/>');
-const MOD_REG=[['i-Avaria','Avaria','Normal, Mercado Livre ou Shopee'],['i-Garantia','Garantia','Peça quebrada ou com defeito'],['i-Minucioso','Minucioso','Falta de produtos por setor'],['i-Baiano','Conserto Baiano','Peça sem garantia para consertar']];
-function mnavHTML(chegou,pend){const b=(k,t)=>{const p=PAGS.find(x=>x[0]===k);return`<button data-pag="${k}" class="${chegou&&pag===k?'chegou':''}" ${pag===k?'aria-current="page"':''}>${p[2]}<span>${t}</span>${k==='controle'&&pend?`<span class="ct" aria-label="${pend} pendentes">${pend}</span>`:''}</button>`};
-  const mais=!['painel','controle','entregas'].includes(pag);
-  $('mnav').innerHTML=b('painel','Painel')+b('controle','Controle')+(podeRegistrar?`<button class="reg" id="mReg" aria-haspopup="dialog">${ICO_MAIS}<span>Registrar</span></button>`:b('planilha','Planilha'))+b('entregas','Entregas')+`<button id="mMais" aria-haspopup="dialog" ${mais?'aria-current="page"':''}>${ICO_MENU}<span>Mais</span></button>`;
+const MOD_REG=[['i-Avaria','Avaria','Normal, Mercado Livre ou Shopee'],['i-Minucioso','Minucioso','Falta de produtos por setor'],['i-Baiano','Conserto Baiano','Peça sem garantia para consertar']];
+function mnavHTML(chegou,pend){const b=(k,t)=>{const p=PAGS.find(x=>x[0]===k);return`<button data-pag="${k}" class="${chegou&&pagMenu()===k?'chegou':''}" ${pagMenu()===k?'aria-current="page"':''}>${p[2]}<span>${t}</span>${k==='i-Avaria'&&pend?`<span class="ct" aria-label="${pend} pendentes">${pend}</span>`:''}</button>`};
+  $('mnav').innerHTML=b('i-Avaria','Avaria')+b('i-Minucioso','Minucioso')+(podeRegistrar?`<button class="reg" id="mReg" aria-haspopup="dialog">${ICO_MAIS}<span>Registrar</span></button>`:'')+b('i-Baiano','Baiano')+`<button id="mMais" aria-haspopup="dialog" ${pag==='i-equipe'?'aria-current="page"':''}>${ICO_MENU}<span>Mais</span></button>`;
   const r=$('mReg');if(r)r.onclick=()=>gaveta('Registrar',MOD_REG.map(m=>`<button class="g" data-reg="${m[0]}">${PAGS.find(p=>p[0]===m[0])[2]}<span>${m[1]}<small>${m[2]}</small></span></button>`).join(''));
-  $('mMais').onclick=()=>{const esc2=document.documentElement.dataset.theme==='dark';gaveta('Mais',`<div class="quem">${esc(eu.nome||'')}</div>`+pags().filter(p=>!['painel','controle','entregas'].includes(p[0])).map(p=>`<button class="g" data-gir="${p[0]}" ${pag===p[0]?'aria-current="page"':''}>${p[2]}<span>${p[1]}</span></button>`).join('')+`<button class="g" data-gtema>${esc2?I.sun:I.moon}<span>${esc2?'Tema claro':'Tema escuro'}</span></button><button class="g sair" data-gsair>${I.sair}<span>Sair</span></button>`)}}
+  $('mMais').onclick=()=>{const esc2=document.documentElement.dataset.theme==='dark';gaveta('Mais',`<div class="quem">${esc(eu.nome||'')}</div>`+pags().filter(p=>p[0]==='i-equipe').map(p=>`<button class="g" data-gir="${p[0]}" ${pag===p[0]?'aria-current="page"':''}>${p[2]}<span>${p[1]}</span></button>`).join('')+`<button class="g" data-gtema>${esc2?I.sun:I.moon}<span>${esc2?'Tema claro':'Tema escuro'}</span></button><button class="g sair" data-gsair>${I.sair}<span>Sair</span></button>`)}}
 function gaveta(titulo,html){const g=$('gaveta');g.innerHTML=`<header><h2 id="gavT">${titulo}</h2><button class="fx" aria-label="Fechar">${I.x}</button></header>${html}`;
   g.onclick=e=>{const b=e.target.closest('button');if(e.target!==g&&!b)return;g.close();if(!b)return;const d=b.dataset;
     if(d.reg)registrar(d.reg);else if(d.gir)ir(d.gir);else if('gtema' in d)$('tema').click();else if('gsair' in d)sair()};g.showModal()}
@@ -1437,12 +1436,12 @@ function render(){
   if(!eu)return;
   const rail=innerWidth<=1180;
   const pend=regs.filter(o=>sit(o)===0).length,entHj=regs.filter(o=>String(ctrlDe(o).ent||'').slice(0,10)===hoje()).length;
-  const ct={controle:pend?`<span class="ct hot" title="Pendentes de entrega">${pend}</span>`:'',entregas:entHj?`<span class="ct" title="Entregues hoje">${entHj}</span>`:''};
-  if((pag==='auditoria'||pag==='i-equipe')&&!(eu&&eu.admin))pag='controle';
-  if(!PAGS.some(p=>p[0]===pag))pag='controle';
+  const ct={'i-Avaria':pend?`<span class="ct hot" title="Pendentes de entrega">${pend}</span>`:'',entregas:entHj?`<span class="ct" title="Entregues hoje">${entHj}</span>`:''};
+  if(pag==='i-equipe'&&!(eu&&eu.admin))pag='i-Avaria';
+  if(!PAGS.some(p=>p[0]===pag))pag='i-Avaria';
   {const ehInv=pag.startsWith('i-');$('pagina').hidden=ehInv;$('invHost').hidden=!ehInv;document.querySelector('.credito').hidden=ehInv}
   const chegou=window._navPag!==undefined&&window._navPag!==pag;window._navPag=pag;
-  $('navs').innerHTML=pags().map(([k,t,i])=>(GRUPO[k]?`<div class="s-lbl s-sub">${GRUPO[k]}</div>`:'')+`<button class="nav${chegou&&pag===k?' chegou':''}" data-pag="${k}" ${rail?`data-tip="${t}" data-tip-pos="right"`:''} ${pag===k?'aria-current="page"':''}>${i}<span class="lbl">${t}</span>${ct[k]||''}</button>`).join('');
+  $('navs').innerHTML=pags().map(([k,t,i])=>(GRUPO[k]?`<div class="s-lbl s-sub">${GRUPO[k]}</div>`:'')+`<button class="nav${chegou&&pagMenu()===k?' chegou':''}" data-pag="${k}" ${rail?`data-tip="${t}" data-tip-pos="right"`:''} ${pagMenu()===k?'aria-current="page"':''}>${i}<span class="lbl">${t}</span>${ct[k]||''}</button>`).join('');
   {const pl=$('navPill'),at=$('navs').querySelector('[aria-current="page"]');
     if(!at)pl.hidden=true;else{const novo=pl.hidden;pl.hidden=false;if(novo)pl.style.transition='none';
       pl.style.top=at.offsetTop+'px';pl.style.height=at.offsetHeight+'px';if(novo){pl.offsetHeight;pl.style.transition=''}
@@ -1450,7 +1449,7 @@ function render(){
   mnavHTML(chegou,pend);
   document.querySelectorAll('[data-pag]').forEach(b=>b.onclick=()=>ir(b.dataset.pag));
   const P=PAGS.find(p=>p[0]===pag)||PAGS[1];
-  $('crumbPg').textContent=pag==='controle'?'Controle de Relatórios':P[1];if(pag!=='controle'){$('sumline').hidden=true}$('titulo').textContent=P[3];$('subtitulo').textContent=P[4];pintaTema();
+  $('crumbPg').textContent=P[1];if(pag!=='controle'){$('sumline').hidden=true}$('titulo').textContent=P[3];$('subtitulo').textContent=P[4];pintaTema();
   if(pag!=='controle'){$('subnav').hidden=true;$('subnav').innerHTML=''}
   (pag.startsWith('i-')?pgInv:{painel:pgPainel,controle:pgControle,entregas:pgEntregas,planilha:pgPlanilha,auditoria:pgAuditoria}[pag]||pgControle)();
   novos.clear();tabAnim=false;
@@ -1530,7 +1529,7 @@ function filtraBase(){const q=ui.busca.trim().toLowerCase();
   return regs.filter(o=>(!ui.tipo||tipoDe(o)===ui.tipo)&&noPeriodo(o)&&(!q||[refDe(o),o.sku,o.produto].join(' ').toLowerCase().includes(q)))}
 function visiveis(){return filtraBase().filter(o=>ui.filtro===''||sit(o)===+ui.filtro).sort((a,b)=>refDe(a)-refDe(b))}
 function pgControle(){
-  $('subnav').hidden=true;$('subnav').innerHTML='';
+  abasAvaria('entregas');
   const base=filtraBase(),cont=contagem(base),todo=contagem(regs),tt=regs.length;
   const L=visiveis(),selL=L.filter(o=>selec.has(o.id)),nSel=selL.length;
   const tabs=[['','Todas',base.length],...SIT.map((s,i)=>[String(i),s[0],cont[i]]).filter(t=>t[0]==='0'||t[0]==='1')];

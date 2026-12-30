@@ -18,7 +18,7 @@
 .toasts{bottom:calc(88px + env(safe-area-inset-bottom))!important}
 
 /* ---------- menu de baixo: 5 posições fixas ---------- */
-#tapp .mnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;overflow:visible;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+#tapp .mnav{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;overflow:visible;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 #tapp .mnav button{min-width:0;min-height:52px;justify-content:center;font-size:12px;position:relative;border-radius:10px;padding:4px 0}
 #tapp .mnav button svg.i{width:22px;height:22px}
 #tapp .mnav .reg{background:var(--sb-acc);color:#fff!important;font-weight:600}
@@ -41,7 +41,7 @@
 .gav .quem{padding:0 8px 8px;color:var(--muted);font-size:14px}
 
 /* ---------- Registros / Registrar ---------- */
-#tapp .subnav:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:4px;height:auto;padding:8px 12px;border:0;background:var(--bg)}
+#tapp .subnav:not([hidden]){display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;height:auto;padding:8px 12px;border:0;background:var(--bg)}
 #tapp .subnav .sn{height:44px;margin:0;justify-content:center;text-align:center;border:1px solid var(--line2);border-radius:10px;font-size:15px;background:var(--surface);color:var(--fg2)}
 #tapp .subnav .sn::before,#tapp .subnav .sn::after{display:none}
 #tapp .subnav .sn[aria-selected="true"]{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}
@@ -151,6 +151,10 @@ html.emb .card .t{font-size:16px!important;line-height:1.3}
 html.emb .setnums{justify-content:space-between;padding:0 4px!important}
 
 html.emb #toast{bottom:84px!important}
+
+html.emb .avcores{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+html.emb .avcor{width:auto;height:44px;font-size:16px}
+html.emb .avcor.tira{grid-column:1/-1;font-size:15px}
 
 /* avaria em etapas */
 html.emb #fav>.btn{justify-content:center;text-align:center;width:100%}
