@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="avaria-icones/favicon-32.png">
 <link rel="apple-touch-icon" href="avaria-icones/apple-touch-icon-180.png">
 <link rel="manifest" href="controle-avarias.webmanifest">
-<meta name="theme-color" content="#0A3CC2">
+<meta name="theme-color" content="#0B4FD0">
 <meta name="apple-mobile-web-app-title" content="Controle de Relatórios">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400..800&display=swap">
@@ -1008,7 +1008,7 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
 <body>
 <div id="prog"></div>
 
-<link rel="stylesheet" href="celular.css?v=141"><link rel="stylesheet" href="tema.css?v=142">
+<link rel="stylesheet" href="celular.css?v=141"><link rel="stylesheet" href="tema.css?v=143">
 <!-- ======================= LOGIN ======================= -->
 <div id="tlogin" hidden>
   <aside class="au-l" aria-hidden="false">
@@ -1098,7 +1098,7 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
 <!-- ======================= SISTEMA ======================= -->
 <div id="tapp" hidden>
   <aside class="side">
-    <div class="s-head"><span class="logo" data-logo></span><div class="nm"><b>Controle de Relatórios</b></div></div>
+    <div class="s-head"><span class="logo" data-logo></span><div class="nm"><b>Controle de Relatórios</b></div><button class="sbtn recolhe" id="recolhe" type="button"></button></div>
     <div class="s-body">
       <div class="s-grp"><div class="s-lbl">Operação</div><div class="navw"><span class="nav-pill" id="navPill" hidden></span><div id="navs"></div></div></div>
       <div class="s-grp"><div class="s-lbl">Preferências</div>
@@ -1253,9 +1253,14 @@ $('tagL').insertAdjacentHTML('afterbegin',I.shield);$('tagC').insertAdjacentHTML
 $('sg1').insertAdjacentHTML('afterbegin',I.alertT);$('sg2').insertAdjacentHTML('afterbegin',I.refresh);$('sg3').insertAdjacentHTML('afterbegin',I.excel);
 $('fu').insertAdjacentHTML('afterbegin',I.user);$('fs').insertAdjacentHTML('afterbegin',I.lock);$('cfu').insertAdjacentHTML('afterbegin',I.user);$('cfs').insertAdjacentHTML('afterbegin',I.lock);$('cfs2').insertAdjacentHTML('afterbegin',I.lock);
 $('olho').innerHTML=I.eye;$('btnSair').innerHTML=I.sair;$('atIc').outerHTML=I.refresh;
+/* menu lateral aberto ou recolhido (só no computador; fica lembrado neste aparelho) */
+const menuFechado=()=>document.documentElement.dataset.menu==='fechado',trilho=()=>innerWidth<=1180||menuFechado();
+function pintaMenu(){const f=menuFechado(),b=$('recolhe');b.innerHTML=ic(f?'<path d="m9 6 6 6-6 6"/>':'<path d="m15 6-6 6 6 6"/>');b.setAttribute('aria-expanded',String(!f));b.setAttribute('aria-label',f?'Abrir o menu':'Recolher o menu');b.title=f?'Abrir o menu':'Recolher o menu'}
+if(ls.get('menu')==='fechado')document.documentElement.dataset.menu='fechado';
+$('recolhe').onclick=()=>{const f=!menuFechado();if(f)document.documentElement.dataset.menu='fechado';else delete document.documentElement.dataset.menu;ls.set('menu',f?'fechado':null);pintaMenu();render()};pintaMenu();
 function pintaTema(){invTema();const dark=(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';
   $('temaIc').innerHTML=dark?I.sun:I.moon;$('temaTx').textContent=dark?'Tema claro':'Tema escuro';
-  if(innerWidth<=1180){$('tema').dataset.tip=dark?'Tema claro':'Tema escuro';$('tema').dataset.tipPos='right'}else{delete $('tema').dataset.tip}}
+  if(trilho()){$('tema').dataset.tip=dark?'Tema claro':'Tema escuro';$('tema').dataset.tipPos='right'}else{delete $('tema').dataset.tip}}
 
 /* ======================= LOGIN (mesma regra) ======================= */
 async function iniciar(){
@@ -1434,7 +1439,7 @@ matchMedia('(max-width:760px)').addEventListener('change',e=>{if(!e.matches&&$('
 function ir(p){if(p!==pag)invTab='lista';pag=p;ls.set('pag',p);selec.clear();render();scrollTo(0,0)}
 function render(){
   if(!eu)return;
-  const rail=innerWidth<=1180;
+  const rail=trilho();
   const pend=regs.filter(o=>sit(o)===0).length,entHj=regs.filter(o=>String(ctrlDe(o).ent||'').slice(0,10)===hoje()).length;
   const ct={'i-Avaria':pend?`<span class="ct hot" title="Pendentes de entrega">${pend}</span>`:'',entregas:entHj?`<span class="ct" title="Entregues hoje">${entHj}</span>`:''};
   if(pag==='i-equipe'&&!(eu&&eu.admin))pag='i-Avaria';
