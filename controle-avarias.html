@@ -399,15 +399,11 @@ input[type=checkbox]:indeterminate::after{content:"";width:8px;height:1.75px;bac
 #navs{position:relative;z-index:1}
 .navw{position:relative;isolation:isolate}
 .navw .nav-pill{position:absolute;left:0;right:0;z-index:0;border-radius:6px;background:#FFFFFF;box-shadow:0 1px 2px rgba(19,34,53,.06),0 0 0 1px #9DBDE2,0 6px 16px -10px rgba(30,87,153,.55);pointer-events:none;transition:top .42s cubic-bezier(.34,1.32,.64,1),height .3s var(--ease)}
-#navPill::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;border-radius:0 2px 2px 0;background:var(--sb-acc);transition:transform .3s}
-#navPill.anda::before{animation:pillBarra .42s cubic-bezier(.34,1.56,.64,1)}
 @keyframes pillBarra{0%{transform:scaleY(.2)}55%{transform:scaleY(1.35)}100%{transform:scaleY(1)}}
-#navs .nav{z-index:1;overflow:hidden}
+#navs .nav{z-index:1}
 #navs .nav[aria-current="page"],#navs .nav[aria-current="page"]:hover{background:transparent;box-shadow:none}
 #navs .nav[aria-current="page"]::before{display:none}
 #navs .nav[aria-current="page"] .lbl{font-weight:600}
-#navs .nav::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);opacity:0;pointer-events:none}
-#navs .nav:hover::after{animation:brilho .7s ease-out}
 @keyframes brilho{0%{left:-60%;opacity:0}20%{opacity:1}100%{left:120%;opacity:0}}
 #navs .nav:not([aria-current="page"]):hover{transform:translateY(-1px);box-shadow:0 4px 12px -6px rgba(30,87,153,.45)}
 #navs .nav:not([aria-current="page"]):active{transform:translateY(0) scale(.96);box-shadow:none}
@@ -1008,8 +1004,8 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
 <body>
 <div id="prog"></div>
 
-<link rel="stylesheet" href="celular.css?v=154">
-<link rel="stylesheet" href="visual.css?v=154">
+<link rel="stylesheet" href="celular.css?v=155">
+<link rel="stylesheet" href="visual.css?v=155">
 <!-- ======================= LOGIN ======================= -->
 <div id="tlogin" hidden>
   <aside class="au-l" aria-hidden="false">
@@ -1101,9 +1097,9 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
   <aside class="side">
     <div class="s-head"><span class="logo" data-logo></span><div class="nm"><b>Controle de Relatórios</b></div><button type="button" class="sbtn" id="menuRec" aria-label="Recolher menu"></button></div>
     <div class="s-body">
-      <div class="s-grp"><div class="s-lbl">Operações</div><div class="navw"><span class="nav-pill" id="navPill" hidden></span><div id="navs"></div></div></div>
-      <div class="s-grp"><div class="s-lbl">Preferências</div>
-        <button class="nav" id="tema"><span id="temaIc" style="display:contents"></span><span class="lbl" id="temaTx">Tema escuro</span></button></div>
+      <nav id="navs" aria-label="Menu principal"></nav>
+      <section class="cg" data-c="pr"><button type="button" class="s-lbl" data-cat>Preferências</button><div class="cgb"><div>
+        <button class="nav" id="tema"><span id="temaIc" style="display:contents"></span><span class="lbl" id="temaTx">Tema escuro</span></button></div></div></section>
     </div>
     <div class="s-foot"><div class="umenu" id="umenu" role="menu" hidden></div><div class="who"><button type="button" class="ubt" id="ubt" aria-haspopup="menu" aria-expanded="false" title="Perfil e configurações"><span class="ava" id="euAv"></span><span class="tx"><b id="euNome"></b><small id="euCargo"></small></span></button>
       <button class="sbtn" onclick="sair()" aria-label="Sair" data-tip="Sair" data-tip-pos="up" id="btnSair"></button></div></div>
@@ -1111,13 +1107,14 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
   <div class="main">
     <header class="hdr">
       <div class="ttl">
-        <div class="crumb"><span id="crumbGr">Operações</span><span class="sep">/</span><b id="crumbPg"></b></div><span id="crIc" hidden></span>
+        <nav class="crumb" id="crumb" aria-label="Você está em"></nav>
         <h1 id="titulo"></h1>
         <p id="subtitulo"></p><div class="sumline" id="sumline" hidden></div>
       </div>
       <div class="hr">
         <span class="sync" id="sync" data-tip="Conectando ao INVENTRA"><span class="dot"></span><span class="l">Conectando</span></span><span class="upd" id="syncT"></span>
         <button class="btn" id="atualizar" data-tip="Recarregar do INVENTRA"><span id="atIc"></span><span class="lb">Atualizar</span></button>
+        <button class="btn primary" id="hAcao" hidden></button>
       </div>
     </header>
     <nav class="subnav" id="subnav" hidden></nav>
@@ -1158,6 +1155,10 @@ const I={
   painel:ic('<rect x="3" y="3" width="7.5" height="8.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.5"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.5"/><rect x="3" y="14.5" width="7.5" height="6.5" rx="1.5"/>'),
   controle:ic('<path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 9.5h18M3 14.5h18M9 9.5V20"/>'),
   truck:ic(TRUCK),
+  lista:ic('<path d="M8.5 6H20M8.5 12H20M8.5 18H20M4.2 6h.01M4.2 12h.01M4.2 18h.01"/>'),
+  mais:ic('<path d="M12 5.5v13M5.5 12h13"/>'),
+  assin:ic('<path d="M3 20.5h18"/><path d="M15.5 4.5a2.1 2.1 0 0 1 3 3L9 17l-4 1 1-4z"/>'),
+  cal:ic('<rect x="4" y="5" width="16" height="15.5" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>'),
   gar:ic('<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>'),
   min:ic('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/>'),
   bai:ic('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.4-.4-2.4z"/>'),
@@ -1192,15 +1193,28 @@ const I={
 /* Só os três relatórios. 'controle' não aparece no menu: é a aba Entregas da Avaria.
    Equipe fica porque é nela que o administrador libera novos acessos. */
 const PAGS=[
+  ['i-geral','Visão geral',I.painel,'Visão geral','Resumo das avarias, do Minucioso e dos consertos.','@geral'],
   ['i-Avaria','Avaria',I.alertT,'Avaria','Relatórios de avaria no formato oficial.','Avaria'],
   ['controle','Avaria',I.controle,'Avaria','Controle de entrega dos relatórios de avaria.'],
   ['i-Minucioso','Minucioso',I.min,'Minucioso','Controle de falta de produtos por setor.','Minucioso'],
   ['i-Baiano','Consertos Baiano',I.bai,'Consertos Baiano','Peças sem garantia enviadas para conserto.','Consertos Baiano'],
   ['i-equipe','Equipe',I.eqp,'Equipe','Gerencie usuários, cargos e permissões de acesso.','@equipe'],
 ];
-const pags=()=>PAGS.filter(p=>p[0]==='i-equipe'?(eu&&eu.admin):p[0]!=='controle');
+const pags=()=>PAGS.filter(p=>p[0]==='i-equipe'?(eu&&eu.admin):p[0]==='i-geral'?podeResumo:p[0]!=='controle');
 const pagMenu=()=>pag==='controle'?'i-Avaria':pag;
-const GRUPO={'i-equipe':'Administração'};
+/* páginas de cada módulo: [chave, nome no menu, ícone, nome curto da aba, título, descrição] */
+const SUBS={
+  'i-Avaria':[['lista','Registros',I.lista,'Registros','Registros de avaria','Relatórios de avaria no formato oficial.'],
+    ['nova','Registrar avaria',I.mais,'Registrar','Registrar avaria','Preencha os dados da peça e o texto do relatório.'],
+    ['entregas','Entregas',I.truck,'Entregas','Entregas','Controle de entrega dos relatórios de avaria.'],
+    ['assin','Controle de assinaturas',I.assin,'Assinaturas','Controle de assinaturas','Escolha as referências, preencha as datas e imprima a folha.']],
+  'i-Minucioso':[['lista','Registros',I.lista,'Registros','Registros do Minucioso','Controle de falta de produtos por setor.'],
+    ['nova','Registrar falta',I.mais,'Registrar','Registrar falta de produtos','Escolha o setor e coloque todos os produtos em falta.'],
+    ['fecha','Fechamento do mês',I.cal,'Fechamento','Fechamento do mês','Total em falta por setor e por produto.']],
+  'i-Baiano':[['lista','Registros',I.lista,'Registros','Registros de consertos','Peças sem garantia enviadas para conserto.'],
+    ['nova','Registrar conserto',I.mais,'Registrar','Registrar conserto','O valor do conserto é calculado pelo preço de custo.']]};
+const subs=k=>(SUBS[k]||[]).filter(x=>x[0]!=='nova'||podeRegistrar);
+const CATEG=[['op','Operações',['i-Avaria','i-Minucioso','i-Baiano']],['ad','Administração',['i-equipe']]];
 const erroMsg=e=>{const m=(e&&(e.message||e.error_description))||String(e||'');
   if(/Invalid login/i.test(m))return'Usuário ou senha incorretos.';
   if(/Failed to fetch|NetworkError|Load failed/i.test(m))return'Sem conexão com o banco. Verifique a internet.';
@@ -1211,7 +1225,7 @@ const erroMsg=e=>{const m=(e&&(e.message||e.error_description))||String(e||'');
   try{console.warn('Erro do servidor:',e&&e.code,m)}catch(_){}
   return'Não foi possível concluir a operação. Tente de novo; se continuar, avise o administrador.'};
 
-let sb=null,eu=null,podeEditar=false,podeRegistrar=false,regs=[],canal=null,pag=ls.get('pag')||'i-Avaria';
+let sb=null,eu=null,podeEditar=false,podeRegistrar=false,podeResumo=false,regs=[],canal=null,pag=ls.get('pag')||'i-Avaria';
 let ui={filtro:'',busca:'',tipo:'',periodo:'',de:'',ate:''},selec=new Set(),novos=new Set(),falhas=0,bloq=0,jobs=0,tabAnim=false;
 
 /* ===== feedback: processamento, toasts, confirmação ===== */
@@ -1257,14 +1271,17 @@ $('olho').innerHTML=I.eye;$('btnSair').innerHTML=I.sair;$('atIc').outerHTML=I.re
 /* menu recolhido: escolha da pessoa neste aparelho; sem escolha, recolhe sozinho em telas até 1180px */
 const menuMin=()=>{const v=ls.get('menu');return v?v==='min':innerWidth<=1180};
 function pintaMenu(){const m=menuMin();document.documentElement.dataset.menu=m?'min':'max';const b=$('menuRec');b.innerHTML=ic(m?'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15M13 9.5l2.5 2.5-2.5 2.5"/>':'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15M16 9.5 13.5 12l2.5 2.5"/>');
-  const t=m?'Expandir menu':'Recolher menu';b.setAttribute('aria-label',t);b.title=t;return m}
-$('menuRec').onclick=()=>{ls.set('menu',menuMin()?'max':'min');render();pintaTema();setTimeout(()=>{render();invAltura()},220)};
+  const t=m?'Expandir menu':'Recolher menu';b.setAttribute('aria-label',t);b.title=t+' (Ctrl+B)';return m}
+$('menuRec').onclick=()=>{ls.set('menu',menuMin()?'max':'min');pintaCab();pintaTema();invAltura();setTimeout(invAltura,220)};
 /* perfil e configurações */
 function fechaU(){$('umenu').hidden=true;$('ubt').setAttribute('aria-expanded','false')}
 $('ubt').onclick=()=>{const u=$('umenu');if(!u.hidden)return fechaU();const esc2=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
   u.innerHTML=`<div class="uq"><b>${esc(eu.nome||'')}</b><small>${esc($('euCargo').textContent)}</small></div>`+[['tema',esc2?I.sun:I.moon,esc2?'Usar tema claro':'Usar tema escuro'],['rec',$('menuRec').innerHTML,menuMin()?'Expandir menu':'Recolher menu'],...(eu.admin?[['eq',I.eqp,'Equipe e permissões']]:[]),['sair',I.sair,'Sair']].map(x=>`<button type="button" role="menuitem" data-u="${x[0]}">${x[1]}<span>${x[2]}</span></button>`).join('');
   u.hidden=false;$('ubt').setAttribute('aria-expanded','true');u.querySelector('button').focus();
   u.onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;fechaU();({tema:()=>$('tema').click(),rec:()=>$('menuRec').click(),eq:()=>ir('i-equipe'),sair:()=>sair()})[b.dataset.u]()}};
+addEventListener('keydown',e=>{if(!eu||$('tapp').hidden)return;
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='b'&&innerWidth>760){e.preventDefault();$('menuRec').click()}
+  else if(e.key==='/'&&pag.startsWith('i-')&&!e.target.closest('input,select,textarea,[contenteditable]')){e.preventDefault();$('invFr').focus();invPost({inv:'busca'})}});
 addEventListener('click',e=>{if(!$('umenu').hidden&&!e.target.closest('.s-foot'))fechaU()});addEventListener('blur',fechaU);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('umenu').hidden){fechaU();$('ubt').focus()}});
 function pintaTema(){invTema();const dark=(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';
@@ -1359,7 +1376,7 @@ async function entrouComo(uid){
   let perms=null;try{const cg=await sb.from('cargos').select('perms').eq('nome',cargo).maybeSingle();if(cg.data)perms=cg.data.perms||[]}catch(e){}
   if(perms==null)perms=cargo==='Auxiliar de Inventário'?['garantia','registrar']:[];
   podeEditar=!!(p.admin||cargo==='Chefe de Inventário'||perms.includes('garantia'));
-  podeRegistrar=!!(p.admin||cargo==='Chefe de Inventário'||perms.includes('registrar'));
+  podeRegistrar=!!(p.admin||cargo==='Chefe de Inventário'||perms.includes('registrar'));podeResumo=!!(p.admin||cargo==='Chefe de Inventário'||perms.includes('resumo'));
   $('euNome').textContent=p.nome||'';$('euAv').textContent=iniciais(p.nome);$('euCargo').textContent=p.admin?'Administrador':cargo;
   const ok=await carregar();if(!ok)return;tela('tapp');ouvir();render();
 }
@@ -1413,62 +1430,86 @@ function invTema(){const t=document.documentElement.dataset.theme||(matchMedia('
 function invAltura(){const h=$('invHost');if(!h||h.hidden)return;const top=h.getBoundingClientRect().top+scrollY,mn=innerWidth<=760?($('mnav').offsetHeight||0):0;h.style.height=Math.max(460,innerHeight-top-mn)+'px'}
 function invEnvia(){const P=PAGS.find(p=>p[0]===pag);if(!P||!P[5])return;const m=P[5];
   invTema();invPost(m[0]==='@'?{inv:'go',tab:m.slice(1)}:{inv:'go',tab:invTab,cat:m})}
-function abasAvaria(at){const sn=$('subnav'),pend=regs.filter(o=>sit(o)===0).length;sn.hidden=false;
-  sn.innerHTML=[['lista','Registros'],['nova','Registrar'],['entregas','Entregas']].map(([k,t])=>`<button class="sn" role="tab" data-it="${k}" aria-selected="${at===k}">${t}${k==='entregas'&&pend?` (${pend})`:''}</button>`).join('');
-  sn.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{const k=b.dataset.it;if(k!=='entregas')invTab=k;pag=k==='entregas'?'controle':'i-Avaria';ls.set('pag',pag);selec.clear();render();scrollTo(0,0)})}
+let invDet='',invEd=false;
 function pgInv(){
-  const P=PAGS.find(p=>p[0]===pag),mod=P[5]&&P[5][0]!=='@';
   $('sumline').hidden=true;
-  const sn=$('subnav');
-  if(mod){sn.hidden=false;if(pag==='i-Avaria')abasAvaria(invTab);else{sn.innerHTML=[['lista','Registros'],['nova','Registrar'],...(pag==='i-Minucioso'?[['fecha','Fechamento']]:[])].map(([k,t])=>`<button class="sn" role="tab" data-it="${k}" aria-selected="${invTab===k}">${t}</button>`).join('');
-    sn.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{invTab=b.dataset.it;sn.querySelectorAll('[data-it]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));invEnvia();invAltura()})}}
-  else{sn.hidden=true;sn.innerHTML=''}
   const fr=$('invFr');
   if(!fr.getAttribute('src')){fr.onload=()=>{invEnvia()};fr.src='modulos-inventra.html?embed=1'}else invEnvia();
   requestAnimationFrame(invAltura);
 }
 addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==($('invFr')||{}).contentWindow)return;const m=e.data||{};if(m.inv==='estado')document.documentElement.toggleAttribute('data-janela',!!m.jan);
-  if(m.inv==='estado'&&(m.tab==='lista'||m.tab==='nova'||m.tab==='fecha')){invTab=m.tab;document.querySelectorAll('#subnav [data-it]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.it===invTab)))}});
+  if(m.inv==='busca'&&m.menu){$('menuRec').click();return}
+  /* o módulo avisa onde está: menu, abas e cabeçalho acompanham sem recarregar nada */
+  if(m.inv!=='estado'||!m.logado||pag==='controle')return;
+  const alvo=m.tab==='geral'?'i-geral':m.tab==='equipe'?'i-equipe':(PAGS.find(p=>p[5]===m.cat)||[])[0];if(!alvo)return;
+  const antes=[pag,invTab,invDet,invEd].join();pag=alvo;ls.set('pag',pag);if(SUBS[pag])invTab=m.tab;invDet=m.det||'';invEd=!!m.ed;if(antes!==[pag,invTab,invDet,invEd].join()){pintaCab();invAltura()}});
 addEventListener('resize',()=>invAltura());
 
 /* ======================= CELULAR: menu de baixo e gavetas ======================= */
 const ICO_MAIS=ic('<path d="M12 5v14M5 12h14"/>'),ICO_MENU=ic('<path d="M4 7h16M4 12h16M4 17h16"/>');
 const MOD_REG=[['i-Avaria','Avaria','Normal, Mercado Livre ou Shopee'],['i-Minucioso','Minucioso','Falta de produtos por setor'],['i-Baiano','Conserto Baiano','Peça sem garantia para consertar']];
 function mnavHTML(chegou,pend){const b=(k,t)=>{const p=PAGS.find(x=>x[0]===k);return`<button data-pag="${k}" class="${chegou&&pagMenu()===k?'chegou':''}" ${pagMenu()===k?'aria-current="page"':''}>${p[2]}<span>${t}</span>${k==='i-Avaria'&&pend?`<span class="ct" aria-label="${pend} pendentes">${pend}</span>`:''}</button>`};
-  $('mnav').innerHTML=b('i-Avaria','Avaria')+b('i-Minucioso','Minucioso')+(podeRegistrar?`<button class="reg" id="mReg" aria-haspopup="dialog">${ICO_MAIS}<span>Registrar</span></button>`:'')+b('i-Baiano','Baiano')+`<button id="mMais" aria-haspopup="dialog" ${pag==='i-equipe'?'aria-current="page"':''}>${ICO_MENU}<span>Mais</span></button>`;
+  $('mnav').innerHTML=b('i-Avaria','Avaria')+b('i-Minucioso','Minucioso')+(podeRegistrar?`<button class="reg" id="mReg" aria-haspopup="dialog">${ICO_MAIS}<span>Registrar</span></button>`:'')+b('i-Baiano','Baiano')+`<button id="mMais" aria-haspopup="dialog" ${pag==='i-equipe'||pag==='i-geral'?'aria-current="page"':''}>${ICO_MENU}<span>Mais</span></button>`;
   const r=$('mReg');if(r)r.onclick=()=>gaveta('Registrar',MOD_REG.map(m=>`<button class="g" data-reg="${m[0]}">${PAGS.find(p=>p[0]===m[0])[2]}<span>${m[1]}<small>${m[2]}</small></span></button>`).join(''));
-  $('mMais').onclick=()=>{const esc2=document.documentElement.dataset.theme==='dark';gaveta('Mais',`<div class="quem">${esc(eu.nome||'')}</div>`+pags().filter(p=>p[0]==='i-equipe').map(p=>`<button class="g" data-gir="${p[0]}" ${pag===p[0]?'aria-current="page"':''}>${p[2]}<span>${p[1]}</span></button>`).join('')+`<button class="g" data-gtema>${esc2?I.sun:I.moon}<span>${esc2?'Tema claro':'Tema escuro'}</span></button><button class="g sair" data-gsair>${I.sair}<span>Sair</span></button>`)}}
+  $('mMais').onclick=()=>{const esc2=document.documentElement.dataset.theme==='dark';gaveta('Mais',`<div class="quem">${esc(eu.nome||'')}</div>`+pags().filter(p=>p[0]==='i-equipe'||p[0]==='i-geral').map(p=>`<button class="g" data-gir="${p[0]}" ${pag===p[0]?'aria-current="page"':''}>${p[2]}<span>${p[1]}</span></button>`).join('')+`<button class="g" data-gtema>${esc2?I.sun:I.moon}<span>${esc2?'Tema claro':'Tema escuro'}</span></button><button class="g sair" data-gsair>${I.sair}<span>Sair</span></button>`)}}
 function gaveta(titulo,html){const g=$('gaveta');g.innerHTML=`<header><h2 id="gavT">${titulo}</h2><button class="fx" aria-label="Fechar">${I.x}</button></header>${html}`;
   g.onclick=e=>{const b=e.target.closest('button');if(e.target!==g&&!b)return;g.close();if(!b)return;const d=b.dataset;
     if(d.reg)registrar(d.reg);else if(d.gir)ir(d.gir);else if('gtema' in d)$('tema').click();else if('gsair' in d)sair()};g.showModal()}
-function registrar(k){pag=k;invTab='nova';ls.set('pag',k);selec.clear();render();scrollTo(0,0)}
+function vai(k,s){if(s==='entregas')pag='controle';else{pag=k;invTab=s||'lista'}ls.set('pag',pag);selec.clear();render();scrollTo(0,0)}
+const registrar=k=>vai(k,'nova');
 matchMedia('(max-width:760px)').addEventListener('change',e=>{if(!e.matches&&$('gaveta').open)$('gaveta').close()});
 
 /* ======================= NAVEGAÇÃO ======================= */
+const subAt=()=>pag==='controle'?'entregas':invTab;
 function ir(p){if(p!==pag)invTab='lista';pag=p;ls.set('pag',p);selec.clear();render();scrollTo(0,0)}
+/* o que a pessoa abriu ou fechou no menu fica guardado neste aparelho */
+const guarda=(k,v)=>{const l=new Set((ls.get(k)||'').split(',').filter(Boolean));if(v!==undefined){const [x,tem]=v;tem?l.add(x):l.delete(x);ls.set(k,[...l].join(','))}return l};
+let navSg='',navPg='';
+function montaNav(){
+  const L=pags(),item=k=>{const p=L.find(x=>x[0]===k);if(!p)return'';const S=subs(k);
+    return`<div class="ng" data-g="${k}"><div class="nr"><button class="nav" data-pag="${k}">${p[2]}<span class="lbl">${p[1]}</span><span class="ct hot" hidden></span></button>${S.length?`<button type="button" class="nx" data-abre="${k}" aria-label="Mostrar ou esconder as páginas de ${p[1]}">${I.chev}</button>`:''}</div>
+      ${S.length?`<div class="subs"><div class="subi"><span class="sbt">${p[1]}</span>${S.map(x=>`<button class="ns" data-sub="${k}:${x[0]}">${x[2]}<span>${x[1]}</span>${x[0]==='entregas'?'<span class="ct hot" hidden></span>':''}</button>`).join('')}</div></div>`:''}</div>`};
+  $('navs').innerHTML=item('i-geral')+CATEG.map(c=>{const h=c[2].map(item).join('');return h?`<section class="cg" data-c="${c[0]}"><button type="button" class="s-lbl" data-cat>${c[1]}</button><div class="cgb"><div>${h}</div></div></section>`:''}).join('');
+  document.querySelectorAll('.side [data-cat]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('beforeend',I.chev);b.onclick=()=>{const c=b.closest('.cg').dataset.c;guarda('menu_fe',[c,!guarda('menu_fe').has(c)]);pintaNav()}});
+  $('navs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    if(d.abre)guarda('menu_ab',[d.abre,!guarda('menu_ab').has(d.abre)]),pintaNav();
+    else if(d.sub){vai(...d.sub.split(':'));if(menuMin())b.blur()}
+    else if(d.pag){if(d.pag===pagMenu()&&SUBS[d.pag]&&!menuMin()&&subAt()==='lista'&&!invDet){guarda('menu_ab',[d.pag,!guarda('menu_ab').has(d.pag)]);pintaNav()}else vai(d.pag,'lista');if(menuMin())b.blur()}}}
+function pintaNav(){
+  const at=pagMenu(),sb=subAt(),rail=menuMin(),sg=pags().map(p=>p[0]).join()+podeRegistrar;
+  if(sg!==navSg){navSg=sg;montaNav()}
+  if(at!==navPg){navPg=at;if(SUBS[at])ls.set('menu_ab',at);const c=CATEG.find(c=>c[2].includes(at));if(c)guarda('menu_fe',[c[0],false])}
+  const ab=guarda('menu_ab'),fe=guarda('menu_fe'),pend=regs.filter(o=>sit(o)===0).length;
+  document.querySelectorAll('.side .cg').forEach(g=>{const f=fe.has(g.dataset.c)&&!rail;g.classList.toggle('fe',f);g.querySelector('[data-cat]').setAttribute('aria-expanded',String(!f))});
+  document.querySelectorAll('#navs .ng').forEach(g=>{const k=g.dataset.g,b=g.querySelector('.nav'),x=g.querySelector('.nx'),on=k===at;g.classList.toggle('ab',ab.has(k));g.classList.toggle('on',on);
+    if(on)b.setAttribute('aria-current',SUBS[k]?'true':'page');else b.removeAttribute('aria-current');if(x)x.setAttribute('aria-expanded',String(ab.has(k)));
+    if(rail&&!SUBS[k]){b.dataset.tip=b.querySelector('.lbl').textContent;b.dataset.tipPos='right'}else delete b.dataset.tip;
+    g.querySelectorAll('.ns').forEach(n=>{if(on&&n.dataset.sub===k+':'+sb)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});
+    if(k==='i-Avaria')g.querySelectorAll('.ct').forEach(c=>{c.hidden=!pend;c.textContent=pend;c.title='Pendentes de entrega'})});
+  return pend}
+/* menu, trilha, título, ação principal e abas da página aberta */
+function pintaCab(){
+  if(!eu)return;pintaMenu();const pend=pintaNav(),k=pagMenu(),P=PAGS.find(p=>p[0]===k),sb=subAt(),S=subs(k),X=S.find(x=>x[0]===sb),mod=!!SUBS[k];
+  mnavHTML(false,pend);document.querySelectorAll('#mnav [data-pag]').forEach(b=>b.onclick=()=>ir(b.dataset.pag));
+  const cg=CATEG.find(c=>c[2].includes(k)),tr=[];if(cg)tr.push([cg[1]]);tr.push([P[1],mod?'lista':'']);if(X)tr.push([X[1],invDet?'lista':'']);if(invDet)tr.push([invDet]);
+  $('crumb').hidden=tr.length<2;$('crumb').innerHTML=tr.map((t,i)=>i===tr.length-1?`<b aria-current="page">${esc(t[0])}</b>`:(t[1]?`<button type="button" data-cr="${t[1]}">${esc(t[0])}</button>`:`<span>${esc(t[0])}</span>`)+'<i aria-hidden="true">/</i>').join('');
+  $('crumb').querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>vai(k,b.dataset.cr));
+  $('titulo').textContent=invEd?'Editar relatório de avaria':X?X[4]:P[3];$('subtitulo').textContent=invEd?'Altere o que precisar e salve.':X?X[5]:P[4];if(pag!=='controle')$('sumline').hidden=true;
+  const a=$('hAcao'),n=S.find(x=>x[0]==='nova');a.hidden=!n||sb==='nova';if(n){a.innerHTML=I.mais+`<span>${n[1]}</span>`;a.onclick=()=>vai(k,'nova')}
+  const sn=$('subnav');sn.hidden=!mod;sn.innerHTML=S.map(x=>`<button class="sn" role="tab" data-it="${x[0]}" aria-selected="${x[0]===sb}">${x[3]}${x[0]==='entregas'&&pend?` (${pend})`:''}</button>`).join('');
+  sn.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>vai(k,b.dataset.it));
+}
 function render(){
   if(!eu)return;
-  const rail=pintaMenu();
-  const pend=regs.filter(o=>sit(o)===0).length,entHj=regs.filter(o=>String(ctrlDe(o).ent||'').slice(0,10)===hoje()).length;
-  const ct={'i-Avaria':pend?`<span class="ct hot" title="Pendentes de entrega">${pend}</span>`:'',entregas:entHj?`<span class="ct" title="Entregues hoje">${entHj}</span>`:''};
-  if(pag==='i-equipe'&&!(eu&&eu.admin))pag='i-Avaria';
+  invDet='';invEd=false;
+  if((pag==='i-equipe'&&!eu.admin)||(pag==='i-geral'&&!podeResumo))pag='i-Avaria';
   if(!PAGS.some(p=>p[0]===pag))pag='i-Avaria';
   {const ehInv=pag.startsWith('i-');$('pagina').hidden=ehInv;$('invHost').hidden=!ehInv;document.querySelector('.credito').hidden=ehInv}
-  const chegou=window._navPag!==undefined&&window._navPag!==pag;window._navPag=pag;
-  $('navs').innerHTML=pags().map(([k,t,i])=>(GRUPO[k]?`<div class="s-lbl s-sub">${GRUPO[k]}</div>`:'')+`<button class="nav${chegou&&pagMenu()===k?' chegou':''}" data-pag="${k}" ${rail?`data-tip="${t}" data-tip-pos="right"`:''} ${pagMenu()===k?'aria-current="page"':''}>${i}<span class="lbl">${t}</span>${ct[k]||''}</button>`).join('');
-  {const pl=$('navPill'),at=$('navs').querySelector('[aria-current="page"]');
-    if(!at)pl.hidden=true;else{const novo=pl.hidden;pl.hidden=false;if(novo)pl.style.transition='none';
-      pl.style.top=at.offsetTop+'px';pl.style.height=at.offsetHeight+'px';if(novo){pl.offsetHeight;pl.style.transition=''}
-      if(chegou){pl.classList.remove('anda');pl.offsetHeight;pl.classList.add('anda')}}}
-  mnavHTML(chegou,pend);
-  document.querySelectorAll('[data-pag]').forEach(b=>b.onclick=()=>ir(b.dataset.pag));
-  const P=PAGS.find(p=>p[0]===pag)||PAGS[1];
-  $('crumbPg').textContent=P[1];$('crumbGr').textContent=pag==='i-equipe'?'Administração':'Operações';if(pag!=='controle'){$('sumline').hidden=true}$('titulo').textContent=P[3];$('subtitulo').textContent=P[4];pintaTema();
-  if(pag!=='controle'){$('subnav').hidden=true;$('subnav').innerHTML=''}
+  pintaCab();pintaTema();
   (pag.startsWith('i-')?pgInv:{painel:pgPainel,controle:pgControle,entregas:pgEntregas,planilha:pgPlanilha,auditoria:pgAuditoria}[pag]||pgControle)();
   novos.clear();tabAnim=false;
 }
-let _w=innerWidth;addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>{if(eu&&(_w<=1180)!==(innerWidth<=1180))render();_w=innerWidth},150)});
+let _w=innerWidth;addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>{if(eu&&(_w<=1180)!==(innerWidth<=1180)){pintaCab();pintaTema();invAltura()}_w=innerWidth},150)});
 const avisoPerm=()=>podeEditar?'':`<div class="note warn" style="margin-bottom:16px">${I.alert}<span>Acesso somente leitura. Para registrar datas, peça ao administrador a permissão <b>Editar registros</b> no INVENTRA.</span></div>`;
 
 /* indicadores calculados dos registros reais */
@@ -1545,7 +1586,6 @@ function visiveis(){return filtraBase().filter(o=>ui.filtro===''||sit(o)===+ui.f
 /* a ordem da coluna vale só na tela; a folha e o Excel continuam por ref. */
 function ordemTela(L){const f={ref:refDe,cod:o=>String(o.sku||'').toLowerCase().padStart(14,'0'),desc:o=>String(o.produto||'').toLowerCase(),ent:o=>String(ctrlDe(o).ent||'')}[ui.ok];if(!f)return L;const d=ui.od<0?-1:1;return[...L].sort((a,b)=>{const x=f(a),y=f(b);return(x<y?-1:x>y?1:0)*d})}
 function pgControle(){
-  abasAvaria('entregas');
   const base=filtraBase(),cont=contagem(base),todo=contagem(regs),tt=regs.length;
   const L=visiveis(),selL=L.filter(o=>selec.has(o.id)),nSel=selL.length;
   const tabs=[['','Todas',base.length],...SIT.map((s,i)=>[String(i),s[0],cont[i]]).filter(t=>t[0]==='0'||t[0]==='1')];
