@@ -168,19 +168,19 @@ html.emb #fav>.btn{justify-content:center;text-align:center;width:100%}
 html.emb #fav{padding-bottom:84px}
 html.emb #fav>h2,html.emb #fav>.fhead{display:none}
 html.emb #fav [data-passo]{display:none!important}
-html.emb #fav[data-em="1"] [data-passo="1"],html.emb #fav[data-em="2"] [data-passo="2"],html.emb #fav[data-em="3"] [data-passo="3"],html.emb #fav[data-em="4"] [data-passo="4"]{display:flex!important}
+html.emb #fav[data-em="1"] [data-passo="1"],html.emb #fav[data-em="2"] [data-passo="2"],html.emb #fav[data-em="3"] [data-passo="3"]{display:flex!important}
 html.emb .passos{display:block;padding:4px 0}
 html.emb .passos b{display:block;font-size:18px;line-height:1.3}
 html.emb .passos span{color:var(--muted);font-size:14px}
-html.emb .passos ol{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;list-style:none;margin:10px 0 0;padding:0}
+html.emb .passos ol{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;list-style:none;margin:10px 0 0;padding:0}
 html.emb .passos li{height:4px;border-radius:2px;background:var(--line2)}
 html.emb .passos li.ok{background:var(--accent)}
 html.emb .pnav{display:grid;grid-template-columns:1fr 2fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:15;padding:10px 12px;background:var(--surface);border-top:1px solid var(--line)}
 html.emb .pnav .btn{min-height:50px!important;justify-content:center;width:100%}
 html.emb #fav[data-em="1"] .pnav{grid-template-columns:1fr}
 html.emb #fav[data-em="1"] [data-volta]{display:none}
-html.emb #fav[data-em="4"] .pnav{grid-template-columns:1fr}
-html.emb #fav[data-em="4"] [data-segue]{display:none}
+html.emb #fav[data-em="3"] .pnav{grid-template-columns:1fr}
+html.emb #fav[data-em="3"] [data-segue]{display:none}
 }
 @keyframes gavSobe{from{transform:translateY(24px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.gav[open]{animation:none!important}}
