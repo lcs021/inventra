@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#1E5799">
 <meta name="apple-mobile-web-app-title" content="Controle de Relatórios">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;450;500;600;650&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* =========================================================
    DESIGN SYSTEM · Controle de Relatórios
@@ -1004,8 +1004,8 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
 <body>
 <div id="prog"></div>
 
-<link rel="stylesheet" href="celular.css?v=155">
-<link rel="stylesheet" href="visual.css?v=155">
+<link rel="stylesheet" href="celular.css?v=156">
+<link rel="stylesheet" href="visual.css?v=156">
 <!-- ======================= LOGIN ======================= -->
 <div id="tlogin" hidden>
   <aside class="au-l" aria-hidden="false">
@@ -1055,16 +1055,15 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
       <form class="au-form" id="flogin" novalidate>
         <div class="au-mobbrand"><span class="au-mark" data-logo></span><div><b>Controle de Relatórios</b></div></div>
         <span class="au-tag" id="tagL">Acesso à plataforma</span>
-        <h1>Bem-vindo ao<br>Controle de Relatórios</h1>
-        <p class="au-sub">Acesse sua conta para continuar gerenciando suas operações.</p>
+        <h1>Entrar</h1>
         <div class="au-msg err" id="lerr" hidden></div><span id="lok" hidden></span>
         <label class="au-f"><span>Usuário</span>
-          <span class="au-in" id="fu"><input type="text" id="lusu" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Seu usuário"></span></label>
+          <span class="au-in" id="fu"><input type="text" id="lusu" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder=""></span></label>
         <label class="au-f"><span>Senha</span>
-          <span class="au-in" id="fs"><input type="password" id="lsenha" autocomplete="current-password" placeholder="Sua senha">
+          <span class="au-in" id="fs"><input type="password" id="lsenha" autocomplete="current-password" placeholder="">
           <button type="button" class="eye" id="olho" aria-label="Mostrar senha"></button></span></label>
         <div class="au-row"><label class="au-chk"><input type="checkbox" id="lembrar"> Lembrar meu usuário</label></div>
-        <button class="au-btn" type="submit" id="lbtn"><span>Entrar na plataforma</span><span id="lbIc"></span></button>
+        <button class="au-btn" type="submit" id="lbtn"><span>Entrar</span><span id="lbIc"></span></button>
         <div class="au-alt">Não tem conta? <button type="button" class="au-lnk" id="irCad">Criar cadastro</button></div>
         <div class="au-help"><span id="hpIc"></span>Esqueceu a senha? Fale com o administrador do INVENTRA.</div>
       </form>
@@ -1593,7 +1592,7 @@ function pgControle(){
   const temFiltro=!!(ui.busca||ui.tipo||ui.periodo);
   const nP=25,tP=Math.max(1,Math.ceil(L.length/nP)),sgP=[ui.busca,ui.tipo,ui.periodo,ui.filtro,ui.ok,ui.od].join('|');if(ui.pgS!==sgP){ui.pgS=sgP;ui.pg=1}ui.pg=Math.min(ui.pg||1,tP);const LP=ordemTela(L).slice((ui.pg-1)*nP,ui.pg*nP);
   const th=(k,t)=>`<button type="button" class="ordb${ui.ok===k?' on':''}" data-ok="${k}" title="Ordenar por ${t.toLowerCase()}">${t}<i aria-hidden="true">${ui.ok===k?(ui.od<0?'↓':'↑'):'↕'}</i></button>`;
-  $('pagina').innerHTML=`${avisoPerm()}${kpisHTML(ui.filtro)}
+  $('pagina').innerHTML=`${avisoPerm()}
   <section class="occ" aria-label="Relatório de Avaria CD">
     <div class="occ-tabs" role="tablist" aria-label="Situação">${tabs.map(t=>`<button class="ot2" role="tab" data-sf="${t[0]}" aria-selected="${ui.filtro===t[0]}">${t[1]}<span class="q">${t[2]}</span></button>`).join('')}</div>
     <div class="occ-tool">
