@@ -1008,7 +1008,7 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
 <body>
 <div id="prog"></div>
 
-<link rel="stylesheet" href="celular.css?v=152">
+<link rel="stylesheet" href="celular.css?v=153">
 <!-- ======================= LOGIN ======================= -->
 <div id="tlogin" hidden>
   <aside class="au-l" aria-hidden="false">
@@ -1406,7 +1406,7 @@ function pgInv(){
   const P=PAGS.find(p=>p[0]===pag),mod=P[5]&&P[5][0]!=='@';
   $('sumline').hidden=true;
   const sn=$('subnav');
-  if(mod){sn.hidden=false;if(pag==='i-Avaria')abasAvaria(invTab);else{sn.innerHTML=[['lista','Registros'],['nova','Registrar']].map(([k,t])=>`<button class="sn" role="tab" data-it="${k}" aria-selected="${invTab===k}">${t}</button>`).join('');
+  if(mod){sn.hidden=false;if(pag==='i-Avaria')abasAvaria(invTab);else{sn.innerHTML=[['lista','Registros'],['nova','Registrar'],...(pag==='i-Minucioso'?[['fecha','Fechamento']]:[])].map(([k,t])=>`<button class="sn" role="tab" data-it="${k}" aria-selected="${invTab===k}">${t}</button>`).join('');
     sn.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{invTab=b.dataset.it;sn.querySelectorAll('[data-it]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));invEnvia();invAltura()})}}
   else{sn.hidden=true;sn.innerHTML=''}
   const fr=$('invFr');
@@ -1414,7 +1414,7 @@ function pgInv(){
   requestAnimationFrame(invAltura);
 }
 addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==($('invFr')||{}).contentWindow)return;const m=e.data||{};
-  if(m.inv==='estado'&&(m.tab==='lista'||m.tab==='nova')){invTab=m.tab;document.querySelectorAll('#subnav [data-it]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.it===invTab)))}});
+  if(m.inv==='estado'&&(m.tab==='lista'||m.tab==='nova'||m.tab==='fecha')){invTab=m.tab;document.querySelectorAll('#subnav [data-it]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.it===invTab)))}});
 addEventListener('resize',()=>invAltura());
 
 /* ======================= CELULAR: menu de baixo e gavetas ======================= */
