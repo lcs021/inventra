@@ -1,0 +1,110 @@
+/* Menu lateral do Controle de Relatórios. Só na tela: a impressão não usa nada daqui.
+   Grade: ícone de 18px sempre a 19px da borda, nos dois estados; texto do item e do submenu na mesma coluna. */
+.mn,.mn-fundo,.mn-abre{display:none}
+@media screen{
+:root{--mn-l:256px;--mn-m:56px;--mn-t:.16s cubic-bezier(.3,0,.2,1);--mn-sel:rgba(96,148,214,.2);--mn-az:#7FAEE3}
+:root[data-menu="max"]{--sidew:var(--mn-l)}:root[data-menu="min"]{--sidew:var(--mn-m)}
+#tapp{grid-template-columns:var(--sidew) minmax(0,1fr);transition:grid-template-columns var(--mn-t)}
+.mn{position:sticky;top:0;z-index:60;display:flex;flex-direction:column;width:var(--sidew);height:100vh;height:100dvh;background:var(--menu);color:var(--menu-fg);font:400 13.5px/1.4 var(--font);transition:width var(--mn-t);user-select:none;-webkit-tap-highlight-color:transparent}
+.mn button{border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.mn button:focus-visible{outline:2px solid var(--mn-az);outline-offset:-2px}
+.mn svg.i{flex:none;width:18px;height:18px;stroke-width:1.6}
+
+/* cabeçalho */
+.mn-cab{position:relative;flex:none;display:flex;align-items:center;gap:11px;height:68px;padding:0 8px 0 14px;overflow:hidden;border-bottom:1px solid var(--menu-ln)}
+.mn-logo{flex:none;display:block;width:28px;height:28px}.mn-logo svg{display:block;width:28px;height:28px}
+.mn-cab b{flex:1;min-width:0;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;transition:opacity var(--mn-t)}
+.mn-rec{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:4px;color:var(--menu-mu)!important}
+.mn-rec:hover{background:var(--menu-2)!important;color:#fff!important}
+
+/* corpo e grupos */
+.mn-corpo{flex:1;min-height:0;padding:12px 8px 16px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.16) transparent}
+.mn-gr{margin-top:16px}
+.mn-tit{display:flex;align-items:center;justify-content:space-between;width:100%;height:28px;padding:0 9px 0 11px;border-radius:4px;color:var(--menu-mu)!important;font-size:12px!important;white-space:nowrap}
+.mn-tit:hover{color:#fff!important}.mn-tit svg.i{width:12px;height:12px;opacity:0;transform:rotate(90deg);transition:transform var(--mn-t),opacity var(--mn-t)}
+.mn-tit:is(:hover,:focus-visible) svg.i,.mn-gr.fe .mn-tit svg.i{opacity:.9}.mn-gr.fe .mn-tit svg.i{transform:none}
+.mn-cx{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--mn-t),visibility .16s}.mn-cx>div{min-height:0;overflow:hidden}
+.mn-gr.fe .mn-cx{grid-template-rows:0fr;visibility:hidden}
+
+/* item principal */
+.mn-lin{position:relative}
+.mn-bt{position:relative;display:flex;align-items:center;gap:11px;width:100%;height:36px;padding:0 10px 0 11px;border-radius:4px;overflow:hidden;white-space:nowrap;transition:background .12s,color .12s}
+.mn-lin:has(.mn-seta) .mn-bt{padding-right:40px}
+.mn-bt svg.i{color:var(--menu-mu);transition:color .12s}
+.mn-tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;transition:opacity var(--mn-t)}
+.mn-bt:hover{background:var(--menu-2)!important;color:#fff}
+.mn-item.on .mn-bt{color:#fff;font-weight:500}.mn-item.on .mn-bt svg.i{color:var(--mn-az)}
+.mn-seta{position:absolute;top:0;right:0;display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:4px;color:var(--menu-mu)!important}
+.mn-seta:hover{color:#fff!important}.mn-seta svg.i{width:14px;height:14px;transition:transform var(--mn-t)}.mn-item.ab .mn-seta svg.i{transform:rotate(90deg)}
+.mn-ct{flex:none;min-width:20px;height:18px;padding:0 5px;border-radius:3px;background:rgba(255,255,255,.11);color:#E4EAF2;font-size:12px;font-weight:500;line-height:18px;text-align:center;font-variant-numeric:tabular-nums}.mn-ct[hidden]{display:none}
+
+/* submenu: a linha sai do ícone do módulo e o trecho da página aberta fica azul */
+.mn-sub{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--mn-t),visibility .16s}
+.mn-sb-in{min-height:0;overflow:hidden}.mn-sbt{display:none}
+.mn-lista{position:relative;margin:2px 0 6px 19px;padding-left:8px;border-left:1px solid rgba(255,255,255,.14)}
+.mn-sb{position:relative;display:flex;align-items:center;gap:8px;width:100%;height:32px;padding:0 10px 0 12px;border-radius:4px;white-space:nowrap;transition:background .12s,color .12s}
+.mn-sb>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mn-sb:hover{background:var(--menu-2)!important;color:#fff}
+.mn-sb:is([aria-current="page"],[aria-checked="true"]){color:#fff;font-weight:500}
+.mn-sb[aria-current="page"]{background:var(--mn-sel)!important}
+.mn-sb:is([aria-current="page"],[aria-checked="true"])::before{content:"";position:absolute;left:-9px;top:6px;bottom:6px;width:2px;background:var(--mn-az)}
+:root[data-menu="max"] .mn-item.ab .mn-sub{grid-template-rows:1fr;visibility:visible}:root[data-menu="max"] .mn-sub.so{display:none}
+/* aberto, a contagem fica em Entregas; fechado, no módulo */
+:root[data-menu="max"] .mn-item.ab .mn-bt .mn-ct{display:none}
+/* sem submenu à vista, quem mostra a página aberta é o próprio item */
+.mn-bt[aria-current="page"],:root[data-menu="max"] .mn-item.on:not(.ab) .mn-bt,:root[data-menu="min"] .mn-item.on .mn-bt{background:var(--mn-sel)!important}
+:is(.mn-bt[aria-current="page"],:root[data-menu="max"] .mn-item.on:not(.ab) .mn-bt,:root[data-menu="min"] .mn-item.on .mn-bt)::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--mn-az)}
+
+/* conta, presa embaixo */
+.mn-pe{position:relative;flex:none;padding:8px;border-top:1px solid var(--menu-ln)}
+.mn-usr{display:flex;align-items:center;gap:10px;width:100%;height:46px;padding:0 9px 0 5px;border-radius:4px;overflow:hidden;white-space:nowrap}
+.mn-usr:is(:hover,[aria-expanded="true"]){background:var(--menu-2)!important}
+.mn-av{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:4px;background:rgba(255,255,255,.13);color:#fff;font-size:12px;font-weight:500}
+.mn-id{flex:1;min-width:0;transition:opacity var(--mn-t)}.mn-id b,.mn-id small{display:block;overflow:hidden;text-overflow:ellipsis;line-height:1.35}.mn-id b{color:#fff;font-size:13px;font-weight:500}.mn-id small{color:var(--menu-mu);font-size:12px}
+.mn-usr svg.i{width:16px;height:16px;color:var(--menu-mu)}
+.mn-conta{position:absolute;z-index:5;left:8px;bottom:calc(100% - 2px);width:240px;padding:4px;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;box-shadow:var(--sombra-2)}.mn-conta[hidden]{display:none}
+.mn-quem{padding:8px 10px 9px;margin-bottom:4px;border-bottom:1px solid var(--line)}.mn-quem b,.mn-quem small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mn-quem b{font-weight:500}.mn-quem small{color:var(--muted);font-size:12.5px}
+.mn-conta button{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 10px;border-radius:4px}.mn-conta button:hover{background:var(--hover)!important}.mn-conta button:focus-visible{outline-color:var(--g)}.mn-conta svg.i{width:17px;height:17px;color:var(--muted)}
+
+/* ---------- compacto ---------- */
+:root[data-menu="min"] :is(.mn-cab b,.mn-tx,.mn-id){opacity:0}
+:root[data-menu="min"] .mn-cab{height:104px;align-items:flex-start;padding-top:20px}:root[data-menu="min"] .mn-rec{position:absolute;left:12px;top:60px}
+:root[data-menu="min"] .mn-gr{margin-top:9px;padding-top:9px;border-top:1px solid var(--menu-ln)}:root[data-menu="min"] .mn-tit,:root[data-menu="min"] .mn-seta{display:none}
+:root[data-menu="min"] .mn-corpo{scrollbar-width:none}:root[data-menu="min"] .mn-bt{padding-right:0!important}:root[data-menu="min"] .mn-item+.mn-item{margin-top:2px}
+:root[data-menu="min"] .mn-bt .mn-ct{position:absolute;top:2px;right:1px;min-width:15px;height:14px;padding:0 3px;background:#DCE6F2;color:#17273E;font-size:10.5px;line-height:14px}
+:root[data-menu="min"] .mn-sub{position:fixed;left:var(--mn-m);display:none;padding-left:6px;transition:none}
+:root[data-menu="min"] .mn-item.voa .mn-sub{display:block;visibility:visible}
+:root[data-menu="min"] .mn-item.voa:not(.on) .mn-bt{background:var(--menu-2)!important;color:#fff}
+:root[data-menu="min"] .mn-sb-in{width:228px;padding:6px;background:var(--menu);border:1px solid var(--menu-bd);border-radius:6px;box-shadow:0 8px 24px rgba(10,18,30,.28)}
+:root[data-menu="min"] .mn-sbt{display:block;padding:5px 10px 8px;color:#fff;font-size:13px;font-weight:600}
+:root[data-menu="min"] .mn-lista{margin:0;padding:4px 0 0;border:0;border-top:1px solid var(--menu-ln)}:root[data-menu="min"] .mn-sb{padding-left:10px}:root[data-menu="min"] .mn-sb::before{left:0!important}
+:root[data-menu="min"] .mn-sub.so{pointer-events:none}:root[data-menu="min"] .so .mn-sb-in{width:auto;padding:0;border-radius:4px}:root[data-menu="min"] .so .mn-sbt{padding:6px 10px;font-weight:400;white-space:nowrap}
+
+/* com o menu aberto as páginas já estão nele; as abas só voltam com ele recolhido */
+}
+@media screen and (min-width:761px){
+:root[data-menu="max"]:not([data-gaveta]) #tapp .subnav{display:none}
+:root[data-menu="min"] #tapp .hdr:has(+.subnav:not([hidden])),:root[data-gaveta] #tapp .hdr:has(+.subnav:not([hidden])){border-bottom:0}
+#tapp .hdr{min-height:68px}
+}
+/* ---------- tablet: aberto, passa por cima ---------- */
+@media screen and (max-width:1000px){
+.mn-fundo{position:fixed;inset:0;z-index:55;display:block;background:rgba(14,22,34,.5);opacity:0;visibility:hidden;transition:opacity var(--mn-t),visibility .16s}
+:root[data-gaveta] .mn-fundo{opacity:1;visibility:visible}:root[data-gaveta]{overflow:hidden}
+:root[data-gaveta]{--sidew:var(--mn-m)}:root[data-gaveta] .mn{width:var(--mn-l);box-shadow:0 0 28px rgba(10,18,30,.35)}
+}
+/* ---------- celular: gaveta ---------- */
+@media screen and (max-width:760px){
+#tapp{grid-template-columns:minmax(0,1fr)}
+.mn,:root[data-gaveta] .mn{position:fixed;inset:0 auto 0 0;width:min(304px,86vw);height:auto;font-size:15px;visibility:hidden;transform:translateX(-102%);transition:transform .2s cubic-bezier(.3,0,.2,1),visibility .2s;padding-bottom:env(safe-area-inset-bottom)}
+:root[data-gaveta] .mn{visibility:visible;transform:none}
+.mn-cab{height:calc(60px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 6px 0 16px}.mn-cab b{font-size:15px}.mn-rec{width:44px;height:44px}
+.mn-bt{height:46px}.mn-seta{width:48px;height:46px}.mn-lin:has(.mn-seta) .mn-bt{padding-right:50px}.mn svg.i{width:20px;height:20px}.mn-seta svg.i{width:16px;height:16px}
+.mn-sb{height:44px}.mn-lista{margin-left:20px;padding-left:10px}.mn-sb:is([aria-current="page"],[aria-checked="true"])::before{left:-11px;top:10px;bottom:10px}
+.mn-tit{height:36px;font-size:13px!important}.mn-gr{margin-top:10px}.mn-usr{height:54px}.mn-av{width:34px;height:34px}.mn-id b{font-size:14.5px}.mn-id small{font-size:13px}
+.mn-conta{width:calc(100% - 16px)}.mn-conta button{height:46px}
+.mn-abre{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:0 2px 0 -10px;padding:0;border:0;border-radius:4px;background:none;color:var(--fg2)}.mn-abre svg.i{width:22px;height:22px}
+/* abas: cinco páginas não cabem apertadas, então a faixa desliza */
+#tapp .subnav:not([hidden]){grid-auto-columns:minmax(max-content,1fr);overflow-x:auto;scrollbar-width:none}#tapp .subnav .sn{padding:0 11px!important}
+}
+@media (prefers-reduced-motion:reduce){#tapp,.mn,.mn *,.mn-fundo{transition:none!important}}

@@ -306,21 +306,10 @@ input[type=checkbox]:indeterminate::after{content:"";width:8px;height:1.75px;bac
 .mnav{display:none}
 /* ---------- sidebar azul claro ---------- */
 .side,.mnav{--side:#B6D1EF;--side-2:#A6C6EA;--side-3:#97BBE4;--side-line:#9DBDE2;--side-fg:#22344A;--side-mu:#41546C;--sb-ink:#132235;--sb-acc:#2366B0}
-.side{border-right-color:#9DBDE2}
-.side .s-head b,.side .who b{color:var(--sb-ink)}
-.side .nav:hover,.side .sbtn:hover{color:var(--sb-ink)}
-.side .nav[aria-current="page"]{background:#FFFFFF;color:var(--sb-ink);box-shadow:0 1px 2px rgba(19,34,53,.06),0 0 0 1px #9DBDE2}
-.side .nav[aria-current="page"]::before{background:var(--sb-acc)}
-.side .nav[aria-current="page"] svg.i{color:var(--sb-acc)}
-.side .nav .ct{color:#4D6079}
-.side .nav .ct.hot{color:var(--sb-acc);font-weight:600}
 .logo{background:#1E5799}
 .logo polygon[fill="#DDF4E8"],[data-logo] polygon[fill="#DDF4E8"]{fill:#DCE8F7}
 .logo polygon[fill="#B2E5CB"],.logo path[fill="#B2E5CB"],[data-logo] polygon[fill="#B2E5CB"],[data-logo] path[fill="#B2E5CB"]{fill:#B3CDEC}
 .logo path[fill="#16A36A"],[data-logo] path[fill="#16A36A"]{fill:#4A8BD6}
-.side .ava{background:#97BBE4;color:#1E4E85}
-.side .s-lbl{color:#465A72}
-.side [data-tip]:hover::after{background:#132235}
 @media (max-width:760px){.mnav{border-top:1px solid #9DBDE2}.mnav button[aria-current="page"]{color:var(--sb-ink)!important;background:#FFFFFF!important}.mnav button[aria-current="page"] svg.i{color:var(--sb-acc)!important}}
 
 
@@ -372,28 +361,12 @@ input[type=checkbox]:indeterminate::after{content:"";width:8px;height:1.75px;bac
 @media (max-width:760px){.aud-k{grid-template-columns:repeat(2,1fr)}}
 
 /* ---------- menu: efeitos ao passar o mouse e clicar ---------- */
-.side .nav{overflow:visible;transition:background .18s var(--ease),color .18s,box-shadow .18s,transform .12s var(--ease)}
-.side .nav svg.i{transition:color .18s,transform .28s cubic-bezier(.34,1.56,.64,1)}
-.side .nav .lbl{transition:transform .22s var(--ease)}
-.side .nav:hover{background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(19,34,53,.06)}
-.side .nav:hover svg.i{color:var(--sb-acc);transform:scale(1.14) rotate(-6deg)}
-.side .nav:hover .lbl{transform:translateX(3px)}
-.side .nav[aria-current="page"]:hover{background:#FFFFFF}
-.side .nav[aria-current="page"]:hover svg.i{transform:scale(1.08)}
-.side .nav:active{transform:scale(.96)}
-.side .nav:focus-visible{outline:2px solid var(--sb-acc);outline-offset:2px}
-.side .nav.chegou::before{animation:navBarra .38s cubic-bezier(.34,1.56,.64,1)}
-.side .nav.chegou svg.i{animation:navIcone .45s cubic-bezier(.34,1.56,.64,1)}
-.side .nav.chegou{animation:navFundo .3s var(--ease)}
 @keyframes navBarra{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
 @keyframes navIcone{0%{transform:scale(.6) rotate(-18deg)}60%{transform:scale(1.2) rotate(4deg)}100%{transform:none}}
 @keyframes navFundo{from{box-shadow:0 0 0 0 rgba(35,102,176,.35)}to{box-shadow:0 1px 2px rgba(19,34,53,.06),0 0 0 1px #9DBDE2}}
 .mnav button{transition:transform .12s var(--ease),color .18s}
 .mnav button:active{transform:scale(.9)}
 .mnav button.chegou svg.i{animation:navIcone .45s cubic-bezier(.34,1.56,.64,1)}
-.onda{position:fixed;pointer-events:none;overflow:hidden;z-index:60}
-.onda i{position:absolute;border-radius:50%;background:rgba(35,102,176,.28);transform:scale(0);animation:onda .55s ease-out forwards}
-@keyframes onda{to{transform:scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.side .nav,.side .nav svg.i,.side .nav .lbl,.mnav button{transition:none!important;animation:none!important;transform:none!important}.onda{display:none}}
 /* ---------- menu v2: destaque que desliza, brilho e elevação ---------- */
 #navs{position:relative;z-index:1}
@@ -1004,8 +977,9 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
 <body>
 <div id="prog"></div>
 
-<link rel="stylesheet" href="celular.css?v=156">
-<link rel="stylesheet" href="visual.css?v=156">
+<link rel="stylesheet" href="celular.css?v=157">
+<link rel="stylesheet" href="visual.css?v=157">
+<link rel="stylesheet" href="menu.css?v=157">
 <!-- ======================= LOGIN ======================= -->
 <div id="tlogin" hidden>
   <aside class="au-l" aria-hidden="false">
@@ -1093,18 +1067,10 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
 
 <!-- ======================= SISTEMA ======================= -->
 <div id="tapp" hidden>
-  <aside class="side">
-    <div class="s-head"><span class="logo" data-logo></span><div class="nm"><b>Controle de Relatórios</b></div><button type="button" class="sbtn" id="menuRec" aria-label="Recolher menu"></button></div>
-    <div class="s-body">
-      <nav id="navs" aria-label="Menu principal"></nav>
-      <section class="cg" data-c="pr"><button type="button" class="s-lbl" data-cat>Preferências</button><div class="cgb"><div>
-        <button class="nav" id="tema"><span id="temaIc" style="display:contents"></span><span class="lbl" id="temaTx">Tema escuro</span></button></div></div></section>
-    </div>
-    <div class="s-foot"><div class="umenu" id="umenu" role="menu" hidden></div><div class="who"><button type="button" class="ubt" id="ubt" aria-haspopup="menu" aria-expanded="false" title="Perfil e configurações"><span class="ava" id="euAv"></span><span class="tx"><b id="euNome"></b><small id="euCargo"></small></span></button>
-      <button class="sbtn" onclick="sair()" aria-label="Sair" data-tip="Sair" data-tip-pos="up" id="btnSair"></button></div></div>
-  </aside>
+  <aside class="mn" id="menu" aria-label="Navegação"></aside><div class="mn-fundo" id="menuFundo"></div>
   <div class="main">
     <header class="hdr">
+      <button type="button" class="mn-abre" id="menuAbre" aria-label="Abrir menu" aria-controls="menu"></button>
       <div class="ttl">
         <nav class="crumb" id="crumb" aria-label="Você está em"></nav>
         <h1 id="titulo"></h1>
@@ -1131,6 +1097,7 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.9/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="avaria-planilha.js"></script>
+<script src="menu.js?v=157"></script>
 <script>
 /* ===== Mesmo banco do INVENTRA (config.js do repositório; o valor abaixo é só reserva) ===== */
 const CFG=window.INV_CONFIG||{url:"https://fyuqaitylsxlsixwhzww.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5dXFhaXR5bHN4bHNpeHdoend3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwMjk4NDMsImV4cCI6MjEwNzYwNTg0M30.gRQ3CIc8d3VXQlckLFoRNL-QPBqXcfdeZy12EaP19rc"};
@@ -1192,18 +1159,22 @@ const I={
 /* Só os três relatórios. 'controle' não aparece no menu: é a aba Entregas da Avaria.
    Equipe fica porque é nela que o administrador libera novos acessos. */
 const PAGS=[
-  ['i-geral','Visão geral',I.painel,'Visão geral','Resumo das avarias, do Minucioso e dos consertos.','@geral'],
+  ['i-geral','Painel geral',I.painel,'Painel geral','Resumo das avarias, do Minucioso e dos consertos.','@geral'],
   ['i-Avaria','Avaria',I.alertT,'Avaria','Relatórios de avaria no formato oficial.','Avaria'],
   ['controle','Avaria',I.controle,'Avaria','Controle de entrega dos relatórios de avaria.'],
   ['i-Minucioso','Minucioso',I.min,'Minucioso','Controle de falta de produtos por setor.','Minucioso'],
   ['i-Baiano','Consertos Baiano',I.bai,'Consertos Baiano','Peças sem garantia enviadas para conserto.','Consertos Baiano'],
   ['i-equipe','Equipe',I.eqp,'Equipe','Gerencie usuários, cargos e permissões de acesso.','@equipe'],
+  ['nenhum','Sem acesso',I.lock,'Nenhum módulo liberado',''],
 ];
-const pags=()=>PAGS.filter(p=>p[0]==='i-equipe'?(eu&&eu.admin):p[0]==='i-geral'?podeResumo:p[0]!=='controle');
+/* mesma regra do INVENTRA e do banco: cada módulo tem a própria permissão */
+const podePag=k=>{const m=(PAGS.find(p=>p[0]===(k==='controle'?'i-Avaria':k))||[])[5];return m==='@equipe'?!!(eu&&eu.admin):m==='@geral'?podeResumo&&PAGS.some(p=>p[5]&&p[5][0]!=='@'&&podeMods.has(p[5])):!!m&&podeMods.has(m)};
+const pags=()=>PAGS.filter(p=>p[0]!=='controle'&&podePag(p[0]));
 const pagMenu=()=>pag==='controle'?'i-Avaria':pag;
 /* páginas de cada módulo: [chave, nome no menu, ícone, nome curto da aba, título, descrição] */
 const SUBS={
-  'i-Avaria':[['lista','Registros',I.lista,'Registros','Registros de avaria','Relatórios de avaria no formato oficial.'],
+  'i-Avaria':[['geral','Visão geral',I.painel,'Visão geral','Visão geral das avarias','Resumo dos relatórios de avaria.'],
+    ['lista','Registros',I.lista,'Registros','Registros de avaria','Relatórios de avaria no formato oficial.'],
     ['nova','Registrar avaria',I.mais,'Registrar','Registrar avaria','Preencha os dados da peça e o texto do relatório.'],
     ['entregas','Entregas',I.truck,'Entregas','Entregas','Controle de entrega dos relatórios de avaria.'],
     ['assin','Controle de assinaturas',I.assin,'Assinaturas','Controle de assinaturas','Escolha as referências, preencha as datas e imprima a folha.']],
@@ -1211,8 +1182,12 @@ const SUBS={
     ['nova','Registrar falta',I.mais,'Registrar','Registrar falta de produtos','Escolha o setor e coloque todos os produtos em falta.'],
     ['fecha','Fechamento do mês',I.cal,'Fechamento','Fechamento do mês','Total em falta por setor e por produto.']],
   'i-Baiano':[['lista','Registros',I.lista,'Registros','Registros de consertos','Peças sem garantia enviadas para conserto.'],
-    ['nova','Registrar conserto',I.mais,'Registrar','Registrar conserto','O valor do conserto é calculado pelo preço de custo.']]};
-const subs=k=>(SUBS[k]||[]).filter(x=>x[0]!=='nova'||podeRegistrar);
+    ['nova','Registrar conserto',I.mais,'Registrar','Registrar conserto','O valor do conserto é calculado pelo preço de custo.']],
+  'i-equipe':[['lista','Usuários',I.eqp,'Usuários','Usuários','Libere cadastros, defina cargos e redefina senhas.'],
+    ['perm','Permissões',I.lock,'Permissões','Permissões por cargo','Escolha o que cada cargo pode ver e fazer.'],
+    ['chefes','Chefes de setor',I.user,'Chefes','Chefes de setor','Chefe de cada setor do Minucioso.'],
+    ['atv','Atividade',I.lista,'Atividade','Atividade da equipe','Últimas ações registradas.']]};
+const subs=k=>(SUBS[k]||[]).filter(x=>x[0]==='nova'?podeRegistrar:x[0]==='geral'?podeResumo:true);
 const CATEG=[['op','Operações',['i-Avaria','i-Minucioso','i-Baiano']],['ad','Administração',['i-equipe']]];
 const erroMsg=e=>{const m=(e&&(e.message||e.error_description))||String(e||'');
   if(/Invalid login/i.test(m))return'Usuário ou senha incorretos.';
@@ -1224,7 +1199,7 @@ const erroMsg=e=>{const m=(e&&(e.message||e.error_description))||String(e||'');
   try{console.warn('Erro do servidor:',e&&e.code,m)}catch(_){}
   return'Não foi possível concluir a operação. Tente de novo; se continuar, avise o administrador.'};
 
-let sb=null,eu=null,podeEditar=false,podeRegistrar=false,podeResumo=false,regs=[],canal=null,pag=ls.get('pag')||'i-Avaria';
+let sb=null,eu=null,podeEditar=false,podeRegistrar=false,podeResumo=false,podeMods=new Set(),regs=[],canal=null,pag=ls.get('pag')||'i-Avaria';
 let ui={filtro:'',busca:'',tipo:'',periodo:'',de:'',ate:''},selec=new Set(),novos=new Set(),falhas=0,bloq=0,jobs=0,tabAnim=false;
 
 /* ===== feedback: processamento, toasts, confirmação ===== */
@@ -1261,31 +1236,17 @@ const plural=(n,a,b)=>`${n} ${n===1?a:b}`;
 
 /* ícones fixos */
 const LOGO_IN='<defs> <mask id="appc" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><g stroke="#000" stroke-width="2.4" stroke-linecap="round"><line x1="40.00" y1="44.00" x2="14.02" y2="29.00"/><line x1="40.00" y1="44.00" x2="65.98" y2="29.00"/><line x1="40.00" y1="44.00" x2="40.00" y2="74.00"/></g><path d="M57 44 H76 L86 54 V85 Q86 88 83 88 H57 Q54 88 54 85 V47 Q54 44 57 44 Z" fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round"/></mask> <mask id="appd" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><g stroke="#000" stroke-width="3.4" stroke-linecap="round"><line x1="61" y1="63" x2="78" y2="63"/><line x1="61" y1="72" x2="78" y2="72"/><line x1="61" y1="81" x2="71" y2="81"/></g><path d="M76 42 L88 54" stroke="#000" stroke-width="2.8"/></mask> </defs> <g mask="url(#appc)" stroke-linejoin="round"><polygon points="40.00,14.00 65.98,29.00 40.00,44.00 14.02,29.00" fill="#FFFFFF"/><polygon points="14.02,29.00 40.00,44.00 40.00,74.00 14.02,59.00" fill="#DDF4E8"/><polygon points="40.00,44.00 65.98,29.00 65.98,59.00 40.00,74.00" fill="#B2E5CB"/></g> <g mask="url(#appd)"><path d="M57 44 H76 L86 54 V85 Q86 88 83 88 H57 Q54 88 54 85 V47 Q54 44 57 44 Z" fill="#16A36A"/></g> <path d="M76 44 L86 54 H78 Q76 54 76 52 Z" fill="#B2E5CB"/>';
+const ICO_MAIS=ic('<path d="M12 5v14M5 12h14"/>'),ICO_MENU=ic('<path d="M4 7h16M4 12h16M4 17h16"/>');
+ligaMenu();$('menuAbre').innerHTML=ICO_MENU;
 document.querySelectorAll('[data-logo]').forEach((e,i)=>e.innerHTML='<svg viewBox="12 13 76 76" aria-hidden="true">'+LOGO_IN.replace(/app([cd])/g,'lg'+i+'$1')+'</svg>');
 $('lbIc').outerHTML=I.arrow;$('topIc').outerHTML=I.lock;$('hpIc').outerHTML=I.info2;$('ft1').insertAdjacentHTML('afterbegin',I.shield);
 $('tagL').insertAdjacentHTML('afterbegin',I.shield);$('tagC').insertAdjacentHTML('afterbegin',I.user);
 $('sg1').insertAdjacentHTML('afterbegin',I.alertT);$('sg2').insertAdjacentHTML('afterbegin',I.refresh);$('sg3').insertAdjacentHTML('afterbegin',I.excel);
 $('fu').insertAdjacentHTML('afterbegin',I.user);$('fs').insertAdjacentHTML('afterbegin',I.lock);$('cfu').insertAdjacentHTML('afterbegin',I.user);$('cfs').insertAdjacentHTML('afterbegin',I.lock);$('cfs2').insertAdjacentHTML('afterbegin',I.lock);
-$('olho').innerHTML=I.eye;$('btnSair').innerHTML=I.sair;$('atIc').outerHTML=I.refresh;
-/* menu recolhido: escolha da pessoa neste aparelho; sem escolha, recolhe sozinho em telas até 1180px */
-const menuMin=()=>{const v=ls.get('menu');return v?v==='min':innerWidth<=1180};
-function pintaMenu(){const m=menuMin();document.documentElement.dataset.menu=m?'min':'max';const b=$('menuRec');b.innerHTML=ic(m?'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15M13 9.5l2.5 2.5-2.5 2.5"/>':'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15M16 9.5 13.5 12l2.5 2.5"/>');
-  const t=m?'Expandir menu':'Recolher menu';b.setAttribute('aria-label',t);b.title=t+' (Ctrl+B)';return m}
-$('menuRec').onclick=()=>{ls.set('menu',menuMin()?'max':'min');pintaCab();pintaTema();invAltura();setTimeout(invAltura,220)};
-/* perfil e configurações */
-function fechaU(){$('umenu').hidden=true;$('ubt').setAttribute('aria-expanded','false')}
-$('ubt').onclick=()=>{const u=$('umenu');if(!u.hidden)return fechaU();const esc2=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
-  u.innerHTML=`<div class="uq"><b>${esc(eu.nome||'')}</b><small>${esc($('euCargo').textContent)}</small></div>`+[['tema',esc2?I.sun:I.moon,esc2?'Usar tema claro':'Usar tema escuro'],['rec',$('menuRec').innerHTML,menuMin()?'Expandir menu':'Recolher menu'],...(eu.admin?[['eq',I.eqp,'Equipe e permissões']]:[]),['sair',I.sair,'Sair']].map(x=>`<button type="button" role="menuitem" data-u="${x[0]}">${x[1]}<span>${x[2]}</span></button>`).join('');
-  u.hidden=false;$('ubt').setAttribute('aria-expanded','true');u.querySelector('button').focus();
-  u.onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;fechaU();({tema:()=>$('tema').click(),rec:()=>$('menuRec').click(),eq:()=>ir('i-equipe'),sair:()=>sair()})[b.dataset.u]()}};
-addEventListener('keydown',e=>{if(!eu||$('tapp').hidden)return;
-  if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='b'&&innerWidth>760){e.preventDefault();$('menuRec').click()}
-  else if(e.key==='/'&&pag.startsWith('i-')&&!e.target.closest('input,select,textarea,[contenteditable]')){e.preventDefault();$('invFr').focus();invPost({inv:'busca'})}});
-addEventListener('click',e=>{if(!$('umenu').hidden&&!e.target.closest('.s-foot'))fechaU()});addEventListener('blur',fechaU);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('umenu').hidden){fechaU();$('ubt').focus()}});
-function pintaTema(){invTema();const dark=(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';
-  $('temaIc').innerHTML=dark?I.sun:I.moon;$('temaTx').textContent=dark?'Tema claro':'Tema escuro';
-  if(menuMin()){$('tema').dataset.tip=dark?'Tema claro':'Tema escuro';$('tema').dataset.tipPos='right'}else{delete $('tema').dataset.tip}}
+$('olho').innerHTML=I.eye;$('atIc').outerHTML=I.refresh;
+const temaAt=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+function pintaTema(){invTema()}
+function poeTema(t){document.documentElement.dataset.theme=t;ls.set('tema',t);pintaTema()}
 
 /* ======================= LOGIN (mesma regra) ======================= */
 async function iniciar(){
@@ -1373,9 +1334,11 @@ async function entrouComo(uid){
   // mesma regra do INVENTRA: admin, Chefe de Inventário ou cargo com "Editar registros"
   const cargo=['Chefe de Inventário','Visitante','Auxiliar de Inventário'].includes(p.cargo)?p.cargo:'Auxiliar de Inventário';
   let perms=null;try{const cg=await sb.from('cargos').select('perms').eq('nome',cargo).maybeSingle();if(cg.data)perms=cg.data.perms||[]}catch(e){}
+  const semPerms=perms==null&&cargo!=='Visitante'; // sem a tabela de cargos vale o padrão do Auxiliar: todos os módulos
   if(perms==null)perms=cargo==='Auxiliar de Inventário'?['garantia','registrar']:[];
   podeEditar=!!(p.admin||cargo==='Chefe de Inventário'||perms.includes('garantia'));
   podeRegistrar=!!(p.admin||cargo==='Chefe de Inventário'||perms.includes('registrar'));podeResumo=!!(p.admin||cargo==='Chefe de Inventário'||perms.includes('resumo'));
+  podeMods=new Set(PAGS.map(x=>x[5]).filter(m=>m&&m[0]!=='@'&&(p.admin||cargo==='Chefe de Inventário'||semPerms||perms.includes('mod:'+m))));
   $('euNome').textContent=p.nome||'';$('euAv').textContent=iniciais(p.nome);$('euCargo').textContent=p.admin?'Administrador':cargo;
   const ok=await carregar();if(!ok)return;tela('tapp');ouvir();render();
 }
@@ -1428,7 +1391,7 @@ const invPost=m=>{const f=$('invFr');try{f&&f.contentWindow&&f.getAttribute('src
 function invTema(){const t=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');invPost({inv:'tema',v:t})}
 function invAltura(){const h=$('invHost');if(!h||h.hidden)return;const top=h.getBoundingClientRect().top+scrollY,mn=innerWidth<=760?($('mnav').offsetHeight||0):0;h.style.height=Math.max(460,innerHeight-top-mn)+'px'}
 function invEnvia(){const P=PAGS.find(p=>p[0]===pag);if(!P||!P[5])return;const m=P[5];
-  invTema();invPost(m[0]==='@'?{inv:'go',tab:m.slice(1)}:{inv:'go',tab:invTab,cat:m})}
+  invTema();invPost(m[0]==='@'?{inv:'go',tab:m.slice(1),sec:invTab}:{inv:'go',tab:invTab,cat:m})}
 let invDet='',invEd=false;
 function pgInv(){
   $('sumline').hidden=true;
@@ -1440,20 +1403,18 @@ addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==($('inv
   if(m.inv==='busca'&&m.menu){$('menuRec').click();return}
   /* o módulo avisa onde está: menu, abas e cabeçalho acompanham sem recarregar nada */
   if(m.inv!=='estado'||!m.logado||pag==='controle')return;
-  const alvo=m.tab==='geral'?'i-geral':m.tab==='equipe'?'i-equipe':(PAGS.find(p=>p[5]===m.cat)||[])[0];if(!alvo)return;
-  const antes=[pag,invTab,invDet,invEd].join();pag=alvo;ls.set('pag',pag);if(SUBS[pag])invTab=m.tab;invDet=m.det||'';invEd=!!m.ed;if(antes!==[pag,invTab,invDet,invEd].join()){pintaCab();invAltura()}});
+  const alvo=m.tab==='geral'&&!m.cat?'i-geral':m.tab==='equipe'?'i-equipe':(PAGS.find(p=>p[5]===m.cat)||[])[0];if(!alvo)return;
+  const antes=[pag,invTab,invDet,invEd].join();pag=alvo;ls.set('pag',pag);if(SUBS[pag])invTab=m.tab==='equipe'?m.sec:m.tab;invDet=m.det||'';invEd=!!m.ed;if(antes!==[pag,invTab,invDet,invEd].join()){pintaCab();invAltura()}});
 addEventListener('resize',()=>invAltura());
 
 /* ======================= CELULAR: menu de baixo e gavetas ======================= */
-const ICO_MAIS=ic('<path d="M12 5v14M5 12h14"/>'),ICO_MENU=ic('<path d="M4 7h16M4 12h16M4 17h16"/>');
 const MOD_REG=[['i-Avaria','Avaria','Normal, Mercado Livre ou Shopee'],['i-Minucioso','Minucioso','Falta de produtos por setor'],['i-Baiano','Conserto Baiano','Peça sem garantia para consertar']];
-function mnavHTML(chegou,pend){const b=(k,t)=>{const p=PAGS.find(x=>x[0]===k);return`<button data-pag="${k}" class="${chegou&&pagMenu()===k?'chegou':''}" ${pagMenu()===k?'aria-current="page"':''}>${p[2]}<span>${t}</span>${k==='i-Avaria'&&pend?`<span class="ct" aria-label="${pend} pendentes">${pend}</span>`:''}</button>`};
-  $('mnav').innerHTML=b('i-Avaria','Avaria')+b('i-Minucioso','Minucioso')+(podeRegistrar?`<button class="reg" id="mReg" aria-haspopup="dialog">${ICO_MAIS}<span>Registrar</span></button>`:'')+b('i-Baiano','Baiano')+`<button id="mMais" aria-haspopup="dialog" ${pag==='i-equipe'||pag==='i-geral'?'aria-current="page"':''}>${ICO_MENU}<span>Mais</span></button>`;
-  const r=$('mReg');if(r)r.onclick=()=>gaveta('Registrar',MOD_REG.map(m=>`<button class="g" data-reg="${m[0]}">${PAGS.find(p=>p[0]===m[0])[2]}<span>${m[1]}<small>${m[2]}</small></span></button>`).join(''));
-  $('mMais').onclick=()=>{const esc2=document.documentElement.dataset.theme==='dark';gaveta('Mais',`<div class="quem">${esc(eu.nome||'')}</div>`+pags().filter(p=>p[0]==='i-equipe'||p[0]==='i-geral').map(p=>`<button class="g" data-gir="${p[0]}" ${pag===p[0]?'aria-current="page"':''}>${p[2]}<span>${p[1]}</span></button>`).join('')+`<button class="g" data-gtema>${esc2?I.sun:I.moon}<span>${esc2?'Tema claro':'Tema escuro'}</span></button><button class="g sair" data-gsair>${I.sair}<span>Sair</span></button>`)}}
+function mnavHTML(pend){const at=pagMenu(),b=(k,t)=>podePag(k)?`<button data-pag="${k}" ${at===k?'aria-current="page"':''}>${PAGS.find(x=>x[0]===k)[2]}<span>${t}</span>${k==='i-Avaria'&&pend?`<span class="ct" aria-label="${pend} pendentes">${pend}</span>`:''}</button>`:'',R=MOD_REG.filter(m=>podePag(m[0]));
+  $('mnav').innerHTML=b('i-Avaria','Avaria')+b('i-Minucioso','Minucioso')+(podeRegistrar&&R.length?`<button class="reg" id="mReg" aria-haspopup="dialog">${ICO_MAIS}<span>Registrar</span></button>`:'')+b('i-Baiano','Baiano');
+  const r=$('mReg');if(r)r.onclick=()=>gaveta('Registrar',R.map(m=>`<button class="g" data-reg="${m[0]}">${PAGS.find(p=>p[0]===m[0])[2]}<span>${m[1]}<small>${m[2]}</small></span></button>`).join(''))}
 function gaveta(titulo,html){const g=$('gaveta');g.innerHTML=`<header><h2 id="gavT">${titulo}</h2><button class="fx" aria-label="Fechar">${I.x}</button></header>${html}`;
   g.onclick=e=>{const b=e.target.closest('button');if(e.target!==g&&!b)return;g.close();if(!b)return;const d=b.dataset;
-    if(d.reg)registrar(d.reg);else if(d.gir)ir(d.gir);else if('gtema' in d)$('tema').click();else if('gsair' in d)sair()};g.showModal()}
+    if(d.reg)registrar(d.reg)};g.showModal()}
 function vai(k,s){if(s==='entregas')pag='controle';else{pag=k;invTab=s||'lista'}ls.set('pag',pag);selec.clear();render();scrollTo(0,0)}
 const registrar=k=>vai(k,'nova');
 matchMedia('(max-width:760px)').addEventListener('change',e=>{if(!e.matches&&$('gaveta').open)$('gaveta').close()});
@@ -1461,35 +1422,10 @@ matchMedia('(max-width:760px)').addEventListener('change',e=>{if(!e.matches&&$('
 /* ======================= NAVEGAÇÃO ======================= */
 const subAt=()=>pag==='controle'?'entregas':invTab;
 function ir(p){if(p!==pag)invTab='lista';pag=p;ls.set('pag',p);selec.clear();render();scrollTo(0,0)}
-/* o que a pessoa abriu ou fechou no menu fica guardado neste aparelho */
-const guarda=(k,v)=>{const l=new Set((ls.get(k)||'').split(',').filter(Boolean));if(v!==undefined){const [x,tem]=v;tem?l.add(x):l.delete(x);ls.set(k,[...l].join(','))}return l};
-let navSg='',navPg='';
-function montaNav(){
-  const L=pags(),item=k=>{const p=L.find(x=>x[0]===k);if(!p)return'';const S=subs(k);
-    return`<div class="ng" data-g="${k}"><div class="nr"><button class="nav" data-pag="${k}">${p[2]}<span class="lbl">${p[1]}</span><span class="ct hot" hidden></span></button>${S.length?`<button type="button" class="nx" data-abre="${k}" aria-label="Mostrar ou esconder as páginas de ${p[1]}">${I.chev}</button>`:''}</div>
-      ${S.length?`<div class="subs"><div class="subi"><span class="sbt">${p[1]}</span>${S.map(x=>`<button class="ns" data-sub="${k}:${x[0]}">${x[2]}<span>${x[1]}</span>${x[0]==='entregas'?'<span class="ct hot" hidden></span>':''}</button>`).join('')}</div></div>`:''}</div>`};
-  $('navs').innerHTML=item('i-geral')+CATEG.map(c=>{const h=c[2].map(item).join('');return h?`<section class="cg" data-c="${c[0]}"><button type="button" class="s-lbl" data-cat>${c[1]}</button><div class="cgb"><div>${h}</div></div></section>`:''}).join('');
-  document.querySelectorAll('.side [data-cat]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('beforeend',I.chev);b.onclick=()=>{const c=b.closest('.cg').dataset.c;guarda('menu_fe',[c,!guarda('menu_fe').has(c)]);pintaNav()}});
-  $('navs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-    if(d.abre)guarda('menu_ab',[d.abre,!guarda('menu_ab').has(d.abre)]),pintaNav();
-    else if(d.sub){vai(...d.sub.split(':'));if(menuMin())b.blur()}
-    else if(d.pag){if(d.pag===pagMenu()&&SUBS[d.pag]&&!menuMin()&&subAt()==='lista'&&!invDet){guarda('menu_ab',[d.pag,!guarda('menu_ab').has(d.pag)]);pintaNav()}else vai(d.pag,'lista');if(menuMin())b.blur()}}}
-function pintaNav(){
-  const at=pagMenu(),sb=subAt(),rail=menuMin(),sg=pags().map(p=>p[0]).join()+podeRegistrar;
-  if(sg!==navSg){navSg=sg;montaNav()}
-  if(at!==navPg){navPg=at;if(SUBS[at])ls.set('menu_ab',at);const c=CATEG.find(c=>c[2].includes(at));if(c)guarda('menu_fe',[c[0],false])}
-  const ab=guarda('menu_ab'),fe=guarda('menu_fe'),pend=regs.filter(o=>sit(o)===0).length;
-  document.querySelectorAll('.side .cg').forEach(g=>{const f=fe.has(g.dataset.c)&&!rail;g.classList.toggle('fe',f);g.querySelector('[data-cat]').setAttribute('aria-expanded',String(!f))});
-  document.querySelectorAll('#navs .ng').forEach(g=>{const k=g.dataset.g,b=g.querySelector('.nav'),x=g.querySelector('.nx'),on=k===at;g.classList.toggle('ab',ab.has(k));g.classList.toggle('on',on);
-    if(on)b.setAttribute('aria-current',SUBS[k]?'true':'page');else b.removeAttribute('aria-current');if(x)x.setAttribute('aria-expanded',String(ab.has(k)));
-    if(rail&&!SUBS[k]){b.dataset.tip=b.querySelector('.lbl').textContent;b.dataset.tipPos='right'}else delete b.dataset.tip;
-    g.querySelectorAll('.ns').forEach(n=>{if(on&&n.dataset.sub===k+':'+sb)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});
-    if(k==='i-Avaria')g.querySelectorAll('.ct').forEach(c=>{c.hidden=!pend;c.textContent=pend;c.title='Pendentes de entrega'})});
-  return pend}
 /* menu, trilha, título, ação principal e abas da página aberta */
 function pintaCab(){
   if(!eu)return;pintaMenu();const pend=pintaNav(),k=pagMenu(),P=PAGS.find(p=>p[0]===k),sb=subAt(),S=subs(k),X=S.find(x=>x[0]===sb),mod=!!SUBS[k];
-  mnavHTML(false,pend);document.querySelectorAll('#mnav [data-pag]').forEach(b=>b.onclick=()=>ir(b.dataset.pag));
+  mnavHTML(pend);document.querySelectorAll('#mnav [data-pag]').forEach(b=>b.onclick=()=>ir(b.dataset.pag));
   const cg=CATEG.find(c=>c[2].includes(k)),tr=[];if(cg)tr.push([cg[1]]);tr.push([P[1],mod?'lista':'']);if(X)tr.push([X[1],invDet?'lista':'']);if(invDet)tr.push([invDet]);
   $('crumb').hidden=tr.length<2;$('crumb').innerHTML=tr.map((t,i)=>i===tr.length-1?`<b aria-current="page">${esc(t[0])}</b>`:(t[1]?`<button type="button" data-cr="${t[1]}">${esc(t[0])}</button>`:`<span>${esc(t[0])}</span>`)+'<i aria-hidden="true">/</i>').join('');
   $('crumb').querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>vai(k,b.dataset.cr));
@@ -1497,18 +1433,18 @@ function pintaCab(){
   const a=$('hAcao'),n=S.find(x=>x[0]==='nova');a.hidden=!n||sb==='nova';if(n){a.innerHTML=I.mais+`<span>${n[1]}</span>`;a.onclick=()=>vai(k,'nova')}
   const sn=$('subnav');sn.hidden=!mod;sn.innerHTML=S.map(x=>`<button class="sn" role="tab" data-it="${x[0]}" aria-selected="${x[0]===sb}">${x[3]}${x[0]==='entregas'&&pend?` (${pend})`:''}</button>`).join('');
   sn.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>vai(k,b.dataset.it));
+  const sl=sn.querySelector('[aria-selected="true"]');if(sl&&!sn.hidden)sn.scrollLeft=sl.offsetLeft-(sn.clientWidth-sl.offsetWidth)/2;
 }
 function render(){
   if(!eu)return;
   invDet='';invEd=false;
-  if((pag==='i-equipe'&&!eu.admin)||(pag==='i-geral'&&!podeResumo))pag='i-Avaria';
-  if(!PAGS.some(p=>p[0]===pag))pag='i-Avaria';
+  if(!podePag(pag))pag=podePag('i-Avaria')?'i-Avaria':(pags().find(p=>p[0]!=='i-geral')||['nenhum'])[0];
+  if(SUBS[pag]&&!subs(pag).some(x=>x[0]===invTab))invTab='lista';
   {const ehInv=pag.startsWith('i-');$('pagina').hidden=ehInv;$('invHost').hidden=!ehInv;document.querySelector('.credito').hidden=ehInv}
   pintaCab();pintaTema();
-  (pag.startsWith('i-')?pgInv:{painel:pgPainel,controle:pgControle,entregas:pgEntregas,planilha:pgPlanilha,auditoria:pgAuditoria}[pag]||pgControle)();
+  (pag.startsWith('i-')?pgInv:{nenhum:()=>{$('pagina').innerHTML=vazio(I.lock,'Nenhum módulo liberado','Seu cargo ainda não tem acesso a nenhum módulo. Peça ao Chefe de Inventário para liberar.')},painel:pgPainel,controle:pgControle,entregas:pgEntregas,planilha:pgPlanilha,auditoria:pgAuditoria}[pag]||pgControle)();
   novos.clear();tabAnim=false;
 }
-let _w=innerWidth;addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>{if(eu&&(_w<=1180)!==(innerWidth<=1180)){pintaCab();pintaTema();invAltura()}_w=innerWidth},150)});
 const avisoPerm=()=>podeEditar?'':`<div class="note warn" style="margin-bottom:16px">${I.alert}<span>Acesso somente leitura. Para registrar datas, peça ao administrador a permissão <b>Editar registros</b> no INVENTRA.</span></div>`;
 
 /* indicadores calculados dos registros reais */
@@ -1778,14 +1714,6 @@ function pgAuditoria(){
 }
 
 
-// efeito de onda ao clicar nos botões do menu
-document.addEventListener('pointerdown',e=>{
-  const b=e.target.closest&&e.target.closest('.side .nav,.mnav button');if(!b||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,w=document.createElement('div');
-  w.className='onda';Object.assign(w.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:getComputedStyle(b).borderRadius});
-  const c=document.createElement('i');Object.assign(c.style,{width:d+'px',height:d+'px',left:(e.clientX-r.left-d/2)+'px',top:(e.clientY-r.top-d/2)+'px'});
-  w.appendChild(c);document.body.appendChild(w);setTimeout(()=>w.remove(),600);
-},{passive:true});
 function pgPlanilha(){
   const q=(ui.pq||'').trim().toLowerCase();
   const L=regs.filter(o=>(!ui.pSit||String(sit(o))===ui.pSit)&&(!ui.pTp||origemTxt(o)===ui.pTp)&&(!q||[refDe(o),o.sku,o.produto,entPor(o)].join(' ').toLowerCase().includes(q)))
@@ -1812,7 +1740,6 @@ function pgPlanilha(){
   $('pXls').onclick=()=>excel(regs);
 }
 
-$('tema').onclick=()=>{const a=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=a==='dark'?'light':'dark';document.documentElement.dataset.theme=n;ls.set('tema',n);pintaTema()};
 
 iniciar();
 </script>
