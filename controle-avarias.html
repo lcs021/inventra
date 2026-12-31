@@ -1008,7 +1008,8 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
 <body>
 <div id="prog"></div>
 
-<link rel="stylesheet" href="celular.css?v=153">
+<link rel="stylesheet" href="celular.css?v=154">
+<link rel="stylesheet" href="visual.css?v=154">
 <!-- ======================= LOGIN ======================= -->
 <div id="tlogin" hidden>
   <aside class="au-l" aria-hidden="false">
@@ -1098,19 +1099,19 @@ th.r,td.r{width:88px;text-align:left;padding-left:16px;padding-right:12px}
 <!-- ======================= SISTEMA ======================= -->
 <div id="tapp" hidden>
   <aside class="side">
-    <div class="s-head"><span class="logo" data-logo></span><div class="nm"><b>Controle de Relatórios</b></div></div>
+    <div class="s-head"><span class="logo" data-logo></span><div class="nm"><b>Controle de Relatórios</b></div><button type="button" class="sbtn" id="menuRec" aria-label="Recolher menu"></button></div>
     <div class="s-body">
-      <div class="s-grp"><div class="s-lbl">Operação</div><div class="navw"><span class="nav-pill" id="navPill" hidden></span><div id="navs"></div></div></div>
+      <div class="s-grp"><div class="s-lbl">Operações</div><div class="navw"><span class="nav-pill" id="navPill" hidden></span><div id="navs"></div></div></div>
       <div class="s-grp"><div class="s-lbl">Preferências</div>
         <button class="nav" id="tema"><span id="temaIc" style="display:contents"></span><span class="lbl" id="temaTx">Tema escuro</span></button></div>
     </div>
-    <div class="s-foot"><div class="who"><span class="ava" id="euAv"></span><div class="tx"><b id="euNome"></b><small id="euCargo"></small></div>
+    <div class="s-foot"><div class="umenu" id="umenu" role="menu" hidden></div><div class="who"><button type="button" class="ubt" id="ubt" aria-haspopup="menu" aria-expanded="false" title="Perfil e configurações"><span class="ava" id="euAv"></span><span class="tx"><b id="euNome"></b><small id="euCargo"></small></span></button>
       <button class="sbtn" onclick="sair()" aria-label="Sair" data-tip="Sair" data-tip-pos="up" id="btnSair"></button></div></div>
   </aside>
   <div class="main">
     <header class="hdr">
       <div class="ttl">
-        <div class="crumb"><span>Operações</span><span class="sep">/</span><b id="crumbPg"></b></div><span id="crIc" hidden></span>
+        <div class="crumb"><span id="crumbGr">Operações</span><span class="sep">/</span><b id="crumbPg"></b></div><span id="crIc" hidden></span>
         <h1 id="titulo"></h1>
         <p id="subtitulo"></p><div class="sumline" id="sumline" hidden></div>
       </div>
@@ -1253,9 +1254,22 @@ $('tagL').insertAdjacentHTML('afterbegin',I.shield);$('tagC').insertAdjacentHTML
 $('sg1').insertAdjacentHTML('afterbegin',I.alertT);$('sg2').insertAdjacentHTML('afterbegin',I.refresh);$('sg3').insertAdjacentHTML('afterbegin',I.excel);
 $('fu').insertAdjacentHTML('afterbegin',I.user);$('fs').insertAdjacentHTML('afterbegin',I.lock);$('cfu').insertAdjacentHTML('afterbegin',I.user);$('cfs').insertAdjacentHTML('afterbegin',I.lock);$('cfs2').insertAdjacentHTML('afterbegin',I.lock);
 $('olho').innerHTML=I.eye;$('btnSair').innerHTML=I.sair;$('atIc').outerHTML=I.refresh;
+/* menu recolhido: escolha da pessoa neste aparelho; sem escolha, recolhe sozinho em telas até 1180px */
+const menuMin=()=>{const v=ls.get('menu');return v?v==='min':innerWidth<=1180};
+function pintaMenu(){const m=menuMin();document.documentElement.dataset.menu=m?'min':'max';const b=$('menuRec');b.innerHTML=ic(m?'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15M13 9.5l2.5 2.5-2.5 2.5"/>':'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15M16 9.5 13.5 12l2.5 2.5"/>');
+  const t=m?'Expandir menu':'Recolher menu';b.setAttribute('aria-label',t);b.title=t;return m}
+$('menuRec').onclick=()=>{ls.set('menu',menuMin()?'max':'min');render();pintaTema();setTimeout(()=>{render();invAltura()},220)};
+/* perfil e configurações */
+function fechaU(){$('umenu').hidden=true;$('ubt').setAttribute('aria-expanded','false')}
+$('ubt').onclick=()=>{const u=$('umenu');if(!u.hidden)return fechaU();const esc2=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+  u.innerHTML=`<div class="uq"><b>${esc(eu.nome||'')}</b><small>${esc($('euCargo').textContent)}</small></div>`+[['tema',esc2?I.sun:I.moon,esc2?'Usar tema claro':'Usar tema escuro'],['rec',$('menuRec').innerHTML,menuMin()?'Expandir menu':'Recolher menu'],...(eu.admin?[['eq',I.eqp,'Equipe e permissões']]:[]),['sair',I.sair,'Sair']].map(x=>`<button type="button" role="menuitem" data-u="${x[0]}">${x[1]}<span>${x[2]}</span></button>`).join('');
+  u.hidden=false;$('ubt').setAttribute('aria-expanded','true');u.querySelector('button').focus();
+  u.onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;fechaU();({tema:()=>$('tema').click(),rec:()=>$('menuRec').click(),eq:()=>ir('i-equipe'),sair:()=>sair()})[b.dataset.u]()}};
+addEventListener('click',e=>{if(!$('umenu').hidden&&!e.target.closest('.s-foot'))fechaU()});addEventListener('blur',fechaU);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('umenu').hidden){fechaU();$('ubt').focus()}});
 function pintaTema(){invTema();const dark=(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';
   $('temaIc').innerHTML=dark?I.sun:I.moon;$('temaTx').textContent=dark?'Tema claro':'Tema escuro';
-  if(innerWidth<=1180){$('tema').dataset.tip=dark?'Tema claro':'Tema escuro';$('tema').dataset.tipPos='right'}else{delete $('tema').dataset.tip}}
+  if(menuMin()){$('tema').dataset.tip=dark?'Tema claro':'Tema escuro';$('tema').dataset.tipPos='right'}else{delete $('tema').dataset.tip}}
 
 /* ======================= LOGIN (mesma regra) ======================= */
 async function iniciar(){
@@ -1413,7 +1427,7 @@ function pgInv(){
   if(!fr.getAttribute('src')){fr.onload=()=>{invEnvia()};fr.src='modulos-inventra.html?embed=1'}else invEnvia();
   requestAnimationFrame(invAltura);
 }
-addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==($('invFr')||{}).contentWindow)return;const m=e.data||{};
+addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==($('invFr')||{}).contentWindow)return;const m=e.data||{};if(m.inv==='estado')document.documentElement.toggleAttribute('data-janela',!!m.jan);
   if(m.inv==='estado'&&(m.tab==='lista'||m.tab==='nova'||m.tab==='fecha')){invTab=m.tab;document.querySelectorAll('#subnav [data-it]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.it===invTab)))}});
 addEventListener('resize',()=>invAltura());
 
@@ -1434,7 +1448,7 @@ matchMedia('(max-width:760px)').addEventListener('change',e=>{if(!e.matches&&$('
 function ir(p){if(p!==pag)invTab='lista';pag=p;ls.set('pag',p);selec.clear();render();scrollTo(0,0)}
 function render(){
   if(!eu)return;
-  const rail=innerWidth<=1180;
+  const rail=pintaMenu();
   const pend=regs.filter(o=>sit(o)===0).length,entHj=regs.filter(o=>String(ctrlDe(o).ent||'').slice(0,10)===hoje()).length;
   const ct={'i-Avaria':pend?`<span class="ct hot" title="Pendentes de entrega">${pend}</span>`:'',entregas:entHj?`<span class="ct" title="Entregues hoje">${entHj}</span>`:''};
   if(pag==='i-equipe'&&!(eu&&eu.admin))pag='i-Avaria';
@@ -1449,7 +1463,7 @@ function render(){
   mnavHTML(chegou,pend);
   document.querySelectorAll('[data-pag]').forEach(b=>b.onclick=()=>ir(b.dataset.pag));
   const P=PAGS.find(p=>p[0]===pag)||PAGS[1];
-  $('crumbPg').textContent=P[1];if(pag!=='controle'){$('sumline').hidden=true}$('titulo').textContent=P[3];$('subtitulo').textContent=P[4];pintaTema();
+  $('crumbPg').textContent=P[1];$('crumbGr').textContent=pag==='i-equipe'?'Administração':'Operações';if(pag!=='controle'){$('sumline').hidden=true}$('titulo').textContent=P[3];$('subtitulo').textContent=P[4];pintaTema();
   if(pag!=='controle'){$('subnav').hidden=true;$('subnav').innerHTML=''}
   (pag.startsWith('i-')?pgInv:{painel:pgPainel,controle:pgControle,entregas:pgEntregas,planilha:pgPlanilha,auditoria:pgAuditoria}[pag]||pgControle)();
   novos.clear();tabAnim=false;
@@ -1462,7 +1476,7 @@ function contagem(lista){const c=[0,0,0,0,0];lista.forEach(o=>c[sit(o)]++);retur
 function kpisHTML(ativo){
   const c=contagem(regs),t=regs.length,p=n=>t?Math.round(n/t*100)+'%':'';
   const K=[['','Total de avarias',t,'#1F2329',''],['0','Pendentes de entrega',c[0],SIT[0][2],p(c[0])],['1','Entregues',c[1],SIT[1][2],p(c[1])]];
-  return`<div class="kpis">${K.map(k=>`<button class="kpi" style="--c:${k[3]}" data-kf="${k[0]}" ${ativo!==undefined?`aria-pressed="${ativo===k[0]}"`:''}><span class="k">${k[1]}</span><span class="v"><b>${k[2]}</b>${k[4]?`<small>${k[4]}</small>`:''}</span></button>`).join('')}</div>`}
+  const ics=[I.min,I.alert,I.truck];return`<div class="mkpis k3">${K.map((k,i)=>`<button type="button" class="kcard" style="--k:${['var(--g)','var(--amb-ink)','var(--ok-ink)'][i]}" data-kf="${k[0]}" ${ativo!==undefined?`aria-pressed="${ativo===k[0]}"`:''}><i class="kic">${ics[i]}</i><span class="ktx"><b>${k[2]}</b><span>${k[1]}${k[4]?' · '+k[4]:''}</span></span></button>`).join('')}</div>`}
 
 /* ======================= PAINEL ======================= */
 /* gráfico de barras: entregas por dia (dados reais, sem alteração) */
@@ -1528,16 +1542,18 @@ function noPeriodo(o){if(!ui.periodo)return true;const d=iso(o.criado);
 function filtraBase(){const q=ui.busca.trim().toLowerCase();
   return regs.filter(o=>(!ui.tipo||tipoDe(o)===ui.tipo)&&noPeriodo(o)&&(!q||[refDe(o),o.sku,o.produto].join(' ').toLowerCase().includes(q)))}
 function visiveis(){return filtraBase().filter(o=>ui.filtro===''||sit(o)===+ui.filtro).sort((a,b)=>refDe(a)-refDe(b))}
+/* a ordem da coluna vale só na tela; a folha e o Excel continuam por ref. */
+function ordemTela(L){const f={ref:refDe,cod:o=>String(o.sku||'').toLowerCase().padStart(14,'0'),desc:o=>String(o.produto||'').toLowerCase(),ent:o=>String(ctrlDe(o).ent||'')}[ui.ok];if(!f)return L;const d=ui.od<0?-1:1;return[...L].sort((a,b)=>{const x=f(a),y=f(b);return(x<y?-1:x>y?1:0)*d})}
 function pgControle(){
   abasAvaria('entregas');
   const base=filtraBase(),cont=contagem(base),todo=contagem(regs),tt=regs.length;
   const L=visiveis(),selL=L.filter(o=>selec.has(o.id)),nSel=selL.length;
   const tabs=[['','Todas',base.length],...SIT.map((s,i)=>[String(i),s[0],cont[i]]).filter(t=>t[0]==='0'||t[0]==='1')];
-  const SM=[['','Referências',tt,''],['0','Pendentes',todo[0],SIT[0][2]],['1','Entregues',todo[1],SIT[1][2]]];
-  const sl=$('sumline');sl.hidden=false;
-  sl.innerHTML=SM.map(k=>`<button class="sm" data-kf="${k[0]}" aria-pressed="${ui.filtro===k[0]}" style="--c:${k[3]}" data-tip="Filtrar: ${k[1].toLowerCase()}">${k[3]?'<i></i>':''}<b>${k[2]}</b>${k[1].toLowerCase()}</button>`).join('');
+  $('sumline').hidden=true;
   const temFiltro=!!(ui.busca||ui.tipo||ui.periodo);
-  $('pagina').innerHTML=`${avisoPerm()}
+  const nP=25,tP=Math.max(1,Math.ceil(L.length/nP)),sgP=[ui.busca,ui.tipo,ui.periodo,ui.filtro,ui.ok,ui.od].join('|');if(ui.pgS!==sgP){ui.pgS=sgP;ui.pg=1}ui.pg=Math.min(ui.pg||1,tP);const LP=ordemTela(L).slice((ui.pg-1)*nP,ui.pg*nP);
+  const th=(k,t)=>`<button type="button" class="ordb${ui.ok===k?' on':''}" data-ok="${k}" title="Ordenar por ${t.toLowerCase()}">${t}<i aria-hidden="true">${ui.ok===k?(ui.od<0?'↓':'↑'):'↕'}</i></button>`;
+  $('pagina').innerHTML=`${avisoPerm()}${kpisHTML(ui.filtro)}
   <section class="occ" aria-label="Relatório de Avaria CD">
     <div class="occ-tabs" role="tablist" aria-label="Situação">${tabs.map(t=>`<button class="ot2" role="tab" data-sf="${t[0]}" aria-selected="${ui.filtro===t[0]}">${t[1]}<span class="q">${t[2]}</span></button>`).join('')}</div>
     <div class="occ-tool">
@@ -1557,18 +1573,20 @@ function pgControle(){
       <span class="grow"></span><span class="k">Esc limpa</span><button class="btn quiet sm" id="limparSel">${I.x}Limpar seleção</button></div>`:''}
     <div class="tscroll"><table class="grid">
       <thead><tr><th class="c-ck"><input type="checkbox" id="selTodos" aria-label="Selecionar todas"></th>
-        <th class="c-ref">Ref.</th><th class="c-cod">Código</th><th class="c-desc">Descrição</th>${ETAPAS.map(e=>`<th class="c-dt">${e[1]}</th>`).join('')}<th class="c-st">Situação</th></tr></thead>
-      <tbody>${L.length?L.map(o=>{const s=sit(o),c=ctrlDe(o),r=refDe(o),tg=srcTag(tipoDe(o));return`<tr class="${selec.has(o.id)?'sel':''} ${novos.has(o.id)?'flash':''}" data-row="${esc(o.id)}">
+        <th class="c-ref">${th('ref','Ref.')}</th><th class="c-cod">${th('cod','Código')}</th><th class="c-desc">${th('desc','Descrição')}</th>${ETAPAS.map(e=>`<th class="c-dt">${th(e[0],e[1])}</th>`).join('')}<th class="c-st">Situação</th></tr></thead>
+      <tbody>${L.length?LP.map(o=>{const s=sit(o),c=ctrlDe(o),r=refDe(o),tg=srcTag(tipoDe(o));return`<tr class="${selec.has(o.id)?'sel':''} ${novos.has(o.id)?'flash':''}" data-row="${esc(o.id)}">
         <td class="c-ck"><input type="checkbox" data-sel="${esc(o.id)}" ${selec.has(o.id)?'checked':''} aria-label="Selecionar ref. ${r}"></td>
         <td class="c-ref">${etq(o)}</td><td class="c-cod">${esc(o.sku)}</td>
         <td class="c-desc"><div class="pname"><span title="${esc(o.produto||'')}">${esc(o.produto||'Sem descrição')}</span></div><div class="pmeta">Relatório ${dbr(o.criado)}${tg}</div></td>
         ${ETAPAS.map(e=>`<td class="c-dt"><input type="date" class="dt" required data-id="${esc(o.id)}" data-k="${e[0]}" value="${esc(String(c[e[0]]||'').slice(0,10))}" aria-label="${e[1]} da ref. ${r}" ${podeEditar?'':'disabled'}></td>`).join('')}
         <td class="c-st">${stTag(s)}</td></tr>`}).join('')
         :`<tr><td colspan="6" style="height:auto;border:0">${regs.length?vazio(I.busca,'Nenhuma referência encontrada','Nada corresponde aos filtros atuais. Ajuste a pesquisa, a origem, o período ou a situação.',temFiltro||ui.filtro?'<button class="btn sm" id="limpaTudo">Limpar filtros</button>':''):vazio(I.inbox,'Nenhum relatório de avaria','Assim que um relatório de avaria for salvo no INVENTRA, a referência aparece aqui automaticamente.')}</td></tr>`}</tbody></table></div>
-    <div class="tfoot"><span>${L.length===regs.length?plural(L.length,'referência','referências'):`${L.length} de ${regs.length} referências`}</span><span class="grow"></span>${I.cloud}<span>Datas sincronizadas com o Controle de assinaturas do INVENTRA</span></div>
+    <div class="tfoot"><span>${L.length===regs.length?plural(L.length,'referência','referências'):`${L.length} de ${regs.length} referências`}</span>${tP>1?`<nav class="pag" aria-label="Páginas"><button class="btn sm" data-pgv="${ui.pg-1}" ${ui.pg>1?'':'disabled'} aria-label="Página anterior">${ic('<path d="m15 6-6 6 6 6"/>')}</button><b>${ui.pg} / ${tP}</b><button class="btn sm" data-pgv="${ui.pg+1}" ${ui.pg<tP?'':'disabled'} aria-label="Próxima página">${I.chev}</button></nav>`:''}<span class="grow"></span>${I.cloud}<span>Datas sincronizadas com o Controle de assinaturas do INVENTRA</span></div>
   </section>`;
   // tabela ocupa a altura útil
   requestAnimationFrame(()=>{const ts=document.querySelector('.occ .tscroll');if(ts&&innerWidth>760){const top=ts.getBoundingClientRect().top+scrollY;document.querySelector('.occ').style.setProperty('--occ-off',(top+36+24)+'px')}});
+  document.querySelectorAll('[data-pgv]').forEach(b=>b.onclick=()=>{ui.pg=+b.dataset.pgv;render();scrollTo(0,0)});
+  document.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{const k=b.dataset.ok;if(ui.ok===k){if(ui.od<0){ui.ok='';ui.od=1}else ui.od=-1}else{ui.ok=k;ui.od=1}render()});
   const st=$('selTodos');st.checked=L.length>0&&nSel===L.length;st.indeterminate=nSel>0&&nSel<L.length;
   st.onchange=()=>{const marcar=nSel<L.length;L.forEach(o=>marcar?selec.add(o.id):selec.delete(o.id));render()};
   document.querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>{ui.filtro=b.dataset.sf;selec.clear();render()});
